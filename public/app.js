@@ -59,7 +59,7 @@ es.addEventListener('tick', (e) => {
   S.lines += t.total;
   S.kept += t.kept;
   $('lines').textContent = S.lines.toLocaleString();
-  $('linesub').textContent = `${S.kept.toLocaleString()} kept for the model (${Math.round((1 - S.kept / S.lines) * 100)}% routine, dropped by plain code)`;
+  $('linesub').textContent = `${S.kept.toLocaleString()} kept for the model (${((1 - S.kept / S.lines) * 100).toFixed(1)}% routine, dropped by plain code)`;
   for (const l of t.sample) logLine(l);
   if (t.burning && !S.stopped) {
     if (S.tripAt === null) S.tripAt = performance.now();
@@ -79,10 +79,19 @@ es.addEventListener('watch', (e) => {
   logSys(`watcher (${w.model.split('/').pop()}, ${w.ms} ms): ${w.abnormal ? 'ABNORMAL, ' + w.why : 'normal'}`);
 });
 
+es.addEventListener('note', (e) => {
+  const x = JSON.parse(e.data);
+  const d = x.d || {};
+  S.notes = (S.notes || '') + `<div class="note"><b>Noted, job unaffected:</b> ${esc(d.root_cause)} <span class="meta">(${x.ms} ms · ${esc((x.model || '').split('/').pop())})</span></div>`;
+  $('vbody').innerHTML = S.notes + `<p class="muted">Still watching ${S.ranks.toLocaleString()} GPUs…</p>`;
+  logSys(`noted (no action): ${d.class} ${d.node || ''}`);
+  loadLedger();
+});
+
 es.addEventListener('diagnosing', (e) => {
   const d = JSON.parse(e.data);
   $('vbody').className = 'vbody';
-  $('vbody').innerHTML = `<p class="pulse">Something broke. Reading the evidence…</p><p class="meta">woke on: ${esc(d.why)}</p>`;
+  $('vbody').innerHTML = (S?.notes || '') + `<p class="pulse">Reading the evidence…</p><p class="meta">woke on: ${esc(d.why)}</p>`;
   logSys(`diagnoser woken: ${d.why}`);
 });
 
@@ -107,7 +116,7 @@ es.addEventListener('diagnosis', (e) => {
   ];
   const fallback = x.source !== 'model' ? `<div class="warn-box">Model unavailable (${esc(x.error || x.source)}). This is the rule book's guess: low confidence, a human must check it.</div>` : '';
   const hourCost = S.costPerMin * 60 * (S.lastBurnRate || 1);
-  $('vbody').innerHTML = `
+  $('vbody').innerHTML = (S.notes || '') + `
     <div class="cls">${esc(x.classLabel)}</div>
     <div class="where">${esc(d.node || 'not a single node')}${Number.isInteger(d.gpu) ? ' · GPU ' + d.gpu : ''}</div>
     <p class="rc">${esc(d.root_cause)}</p>
@@ -176,7 +185,7 @@ function paintNodes(n) {
   const allSilent = silent.has('ALL NODES (job not stepping)');
   for (const el of nodesEl.children) {
     const name = el.dataset.n;
-    el.className = 'node ' + (allSilent || silent.has(name) ? 'silent' : slow.has(name) ? 'slow' : 'ok');
+    el.className = 'node ' + (allSilent ? 'idle' : silent.has(name) ? 'silent' : slow.has(name) ? 'slow' : 'ok');
     if (S?.flagged === name) el.classList.add('flag');
   }
 }
@@ -185,6 +194,7 @@ es.addEventListener('diagnosis', (e) => {
   const x = JSON.parse(e.data);
   if (S) S.flagged = x.d?.node || null;
   for (const el of nodesEl.children) el.classList.toggle('flag', el.dataset.n === S.flagged);
+  S.allIdle = true;
 });
 
 function logLine(l) {

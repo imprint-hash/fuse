@@ -52,6 +52,9 @@ function startRun(kind, { rulesOnly = false } = {}) {
     failStartedAt: null, // cluster-time ms when the job started losing money
     diagnosedAt: null,
     diagnosing: false,
+    seenTrips: new Set(),
+    allTrips: new Set(),
+    notes: 0,
     diagnosis: null,
     approved: false,
     stopped: false,
@@ -94,7 +97,7 @@ async function step(r) {
   const stalled = r.state.stalledTicks() >= 1;
 
   // Money: a stalled job burns the whole cluster; a slow one burns the slowdown share.
-  if (r.failStartedAt === null && (stalled || slowdown > 1.08 || trips.some((t) => ['xid', 'nan', 'oom', 'enospc', 'ib', 'unreachable'].includes(t)))) {
+  if (r.failStartedAt === null && (stalled || slowdown > 1.08 || trips.some((t) => ['nan', 'oom', 'enospc', 'ib', 'unreachable', 'grad_spike'].includes(t)))) {
     r.failStartedAt = lines[0]?.t ?? Date.now();
   }
 
@@ -112,10 +115,14 @@ async function step(r) {
     burnRate: stalled ? 1 : Math.max(0, slowdown - 1),
   });
 
+  for (const t of trips) r.allTrips.add(t); // remember signals that land while we are busy
   if (r.diagnosis || r.diagnosing) return;
 
   // 1) Plain-code tripwires wake the diagnoser at once.
-  let wake = trips.length > 0 || slowdown > 1.08;
+  const newTrips = [...r.allTrips].filter((t) => !r.seenTrips.has(t));
+  const newStall = stalled && !r.seenTrips.has('stall');
+  const newSlow = slowdown > 1.08 && !r.seenTrips.has('slow');
+  let wake = newTrips.length > 0 || newStall || newSlow;
   let watchNote = null;
   // 2) The fast model reads every tick's non-routine lines for anything the tripwires miss.
   if (!wake && KEY && !r.rulesOnly && fresh.length) {
@@ -129,6 +136,9 @@ async function step(r) {
     }
   }
   if (!wake || r.stopped || r.diagnosis || r.diagnosing) return;
+  for (const t of r.allTrips) r.seenTrips.add(t);
+  if (stalled) r.seenTrips.add('stall');
+  if (slowdown > 1.08) r.seenTrips.add('slow');
   r.diagnosing = true;
   send('diagnosing', { tick: k, why: trips.join(', ') || watchNote?.why || `step time +${Math.round((slowdown - 1) * 100)}%` });
   // Let one more tick of logs land (10 s of cluster time), like an engineer glancing twice.
@@ -150,8 +160,14 @@ async function step(r) {
   }
   if (r.stopped) return;
   const g = result.d ? guard(result.d, bundle, r.sc.meta) : { ok: false, needsHuman: true, issues: ['No diagnosis'], evidence: [] };
-  r.diagnosis = result;
   r.diagnosing = false;
+  // "No action" never ends the watch: note it, keep watching, re-check on any new signal.
+  if (result.d?.action === 'monitor_only' && g.ok) {
+    r.notes++;
+    send('note', { ...result, guard: g, classLabel: CLASSES[result.d?.class]?.label || result.d?.class, actionText: ACTIONS[result.d?.action] });
+    return; // keep watching: the real failure may still be coming
+  }
+  r.diagnosis = result;
   r.diagnosedAt = r.sc.ticks[Math.min(r.tick, r.sc.ticks.length - 1)][0]?.t;
   send('diagnosis', {
     ...result,

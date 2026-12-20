@@ -52,13 +52,15 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--amber)
 .legend .ok, .node.ok { background: #23362e; }
 .legend .slow, .node.slow { background: var(--amber); }
 .legend .silent, .node.silent { background: #3a1d1b; outline: 1px solid var(--red); }
+.node.idle { background: #262b30; }
+.legend .idle { background: #262b30; }
 .legend .flag { background: transparent; outline: 2px solid var(--amber); }
 .nodes { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
 .node { aspect-ratio: 1.6; border-radius: 2px; position: relative; transition: background 0.3s; }
 .node.flag { outline: 2px solid var(--amber); outline-offset: 1px; z-index: 1; }
 .node.flag::after { content: attr(data-n); position: absolute; left: 50%; top: -20px; transform: translateX(-50%); background: var(--amber); color: #111; font: 600 10px var(--mono); padding: 1px 4px; border-radius: 2px; white-space: nowrap; }
 
-.logs { display: flex; flex-direction: column; min-height: 0; }
+.logs { grid-column: 2; grid-row: 2 / 3; display: flex; flex-direction: column; min-height: 0; }
 .log { font-family: var(--mono); font-size: 11.5px; line-height: 1.5; overflow: auto; height: 460px; background: #0a0c0e; border: 1px solid var(--line); padding: 8px 10px; }
 .log div { white-space: pre; }
 .log .routine { color: #4c555d; }
@@ -67,7 +69,9 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--amber)
 .log .ev { background: rgba(255, 176, 32, 0.16); color: var(--amber); }
 .log .sys { color: var(--blue); }
 
-.verdict { grid-row: 2 / 3; }
+.verdict { grid-column: 3; grid-row: 2 / 4; }
+.note { border: 1px solid var(--line); border-left: 2px solid var(--blue); padding: 8px 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+.note b { color: var(--text); font-weight: 600; }
 .vbody p { margin: 0 0 10px; line-height: 1.45; }
 .vbody .cls { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
 .vbody .where { font-family: var(--mono); color: var(--amber); margin-bottom: 10px; }
@@ -92,7 +96,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--amber)
 .warn-box { border: 1px solid #5a2a25; background: #1d1110; padding: 10px; border-radius: 3px; color: #ff9d94; margin-top: 10px; font-size: 13px; }
 details.truth { margin-top: 12px; font-size: 12px; color: var(--muted); }
 
-.ledger { grid-column: 2 / 4; }
+.ledger { grid-column: 2; grid-row: 3; }
 .ledger table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
 .ledger th { text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); padding: 4px 6px; }
 .ledger td { padding: 3px 6px; border-bottom: 1px solid #1a1e22; }

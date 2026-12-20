@@ -4,10 +4,13 @@
   "description": "Fuse: finds why a 1,024-GPU training run stopped, in seconds, and proposes the safe fix. Built on Fireworks Nexus.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
     "eval": "node eval/run.js",
-    "eval:rules": "node eval/run.js --rules-only"
+    "eval:rules": "node eval/run.js --rules-only",
+    "test": "node test/guard.test.js"
   }
 }
