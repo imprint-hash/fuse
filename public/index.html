@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>FUSE<small>training-run on-call</small></div>
+  <div class="job"><span id="job">atlas-70b-pretrain</span> · <span class="num">1,024</span> GPUs · <span class="num">128</span> nodes · <span class="num" id="rate">$42.67</span>/min</div>
+  <div id="live" class="chip">connecting…</div>
+</header>
+
+<nav class="scenarios" id="scenarios" aria-label="Failure to replay"></nav>
+
+<main class="grid">
+  <section class="panel money" aria-live="polite">
+    <div class="kpi">
+      <label>Money burned since the job broke</label>
+      <div class="big num" id="burn">$0.00</div>
+      <div class="sub" id="burnsub">Job healthy</div>
+    </div>
+    <div class="kpi">
+      <label>Time to root cause</label>
+      <div class="big num" id="ttd">--</div>
+      <div class="sub" id="ttdsub">waiting for trouble</div>
+    </div>
+    <div class="kpi">
+      <label>Log lines read</label>
+      <div class="big num" id="lines">0</div>
+      <div class="sub" id="linesub">0 kept for the model</div>
+    </div>
+  </section>
+
+  <section class="panel cluster">
+    <h2>Cluster <span class="legend"><i class="ok"></i>stepping <i class="slow"></i>slow <i class="silent"></i>silent <i class="flag"></i>Fuse flagged</span></h2>
+    <div id="nodes" class="nodes" role="img" aria-label="128 GPU nodes"></div>
+  </section>
+
+  <section class="panel logs">
+    <h2>Live logs <span class="muted" id="tick">tick 0</span></h2>
+    <div id="log" class="log" tabindex="0" aria-label="Log stream"></div>
+  </section>
+
+  <section class="panel verdict" id="verdict">
+    <h2>Diagnosis</h2>
+    <div id="vbody" class="vbody idle">
+      <p class="muted">Pick a failure above. Fuse reads every line as it lands. Plain code drops the routine noise, a fast open model watches the rest, and when something breaks the diagnoser names the root cause and the safest fix. You approve. Nothing runs on its own.</p>
+    </div>
+  </section>
+
+  <section class="panel ledger">
+    <h2>Nexus routing <button id="race" class="ghost">Race: Ultra-fast vs Standard</button></h2>
+    <div id="race-out" class="race"></div>
+    <table><thead><tr><th>Step</th><th>Model Nexus used</th><th class="r">ms</th><th class="r">tokens</th></tr></thead><tbody id="ledger"></tbody></table>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
