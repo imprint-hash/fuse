@@ -4,62 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fuse</title>
+<meta name="description" content="Fuse reads every log line of a 1,024-GPU training run and names the root cause of a failure in about a second. Built on Fireworks Nexus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="bar">
-  <div class="brand"><span class="mark" aria-hidden="true"></span>FUSE<small>training-run on-call</small></div>
-  <div class="job"><span id="job">atlas-70b-pretrain</span> · <span class="num">1,024</span> GPUs · <span class="num">128</span> nodes · <span class="num" id="rate">$42.67</span>/min</div>
-  <div id="live" class="chip">connecting…</div>
-</header>
+<aside class="side" aria-label="Fuse">
+  <div class="logo" title="Fuse"><span class="bolt"></span></div>
+  <nav>
+    <a class="on" href="#" title="Cluster overview" aria-label="Cluster overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
+    <a href="https://github.com/imprint-hash/fuse#results-36-simulated-incidents-12-failure-types" target="_blank" rel="noopener" title="Eval results" aria-label="Eval results"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+    <a href="https://github.com/imprint-hash/fuse#how-it-works" target="_blank" rel="noopener" title="How it works" aria-label="How it works"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></a>
+    <a href="https://github.com/imprint-hash/fuse" target="_blank" rel="noopener" title="Source code" aria-label="Source code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></a>
+  </nav>
+</aside>
 
-<p class="banner" id="banner" hidden>Website version: the simulated cluster runs in your browser and Fuse replays the exact answers Fireworks Nexus Auto gave in a recorded live run (same model, latency and tokens). To run it live with your own key: <a href="https://github.com/imprint-hash/fuse">github.com/imprint-hash/fuse</a></p>
-<nav class="scenarios" id="scenarios" aria-label="Failure to replay"></nav>
-
-<main class="grid">
-  <section class="panel money" aria-live="polite">
-    <div class="kpi">
-      <label>Money burned since the job broke</label>
-      <div class="big num" id="burn">$0.00</div>
-      <div class="sub" id="burnsub">Job healthy</div>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>Cluster overview</h1>
+      <p class="sub"><span class="mono">atlas-70b-pretrain</span> · 1,024 H100 · 128 nodes · <span class="mono" id="rate">$42.67</span>/min · replay at 10x</p>
     </div>
-    <div class="kpi">
-      <label>Time to root cause</label>
-      <div class="big num" id="ttd">--</div>
-      <div class="sub" id="ttdsub">waiting for trouble</div>
+    <div class="controls">
+      <span id="mode" class="pill">connecting…</span>
+      <label class="sel"><span>Inject a failure</span>
+        <select id="kind" aria-label="Failure to replay"></select>
+      </label>
+      <button id="run" class="cta">Run</button>
     </div>
-    <div class="kpi">
-      <label>Log lines read</label>
-      <div class="big num" id="lines">0</div>
-      <div class="sub" id="linesub">0 kept for the model</div>
-    </div>
+  </header>
+
+  <p class="lede"><b>Fuse</b> reads every log line of a 1,024-GPU training run and names the root cause of a failure in about a second, with the evidence. A human approves the fix. <span id="modenote"></span></p>
+
+  <section class="kpis">
+    <article class="card kpi"><header><i class="ic red"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></i>Money burned</header><div class="v mono" id="burn">$0.00</div><footer><span class="chip" id="burnchip">job healthy</span></footer></article>
+    <article class="card kpi"><header><i class="ic lime"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></i>Time to root cause</header><div class="v mono" id="ttd">--</div><footer><span class="chip" id="ttdchip">waiting for trouble</span></footer></article>
+    <article class="card kpi"><header><i class="ic blue"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></i>GPUs stepping</header><div class="v mono" id="gpus">1,024<small>/1,024</small></div><footer><span class="chip ok" id="gpuchip">all stepping</span></footer></article>
+    <article class="card kpi"><header><i class="ic violet"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></i>Log lines read</header><div class="v mono" id="lines">0</div><footer><span class="chip" id="linechip">0% routine, dropped by code</span></footer></article>
+    <article class="card kpi"><header><i class="ic amber"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></i>Model calls</header><div class="v mono" id="calls">0</div><footer><span class="chip" id="callchip">Nexus Auto</span></footer></article>
   </section>
 
-  <section class="panel cluster">
-    <h2>Cluster <span class="legend"><i class="ok"></i>stepping <i class="slow"></i>slow <i class="idle"></i>idle, waiting <i class="silent"></i>silent <i class="flag"></i>Fuse flagged</span></h2>
-    <div id="nodes" class="nodes" role="img" aria-label="128 GPU nodes"></div>
+  <section class="row">
+    <article class="card fleet">
+      <header class="ch"><h2>GPU fleet</h2><span class="muted mono" id="tick">tick 0</span>
+        <span class="legend"><i class="g-ok"></i>stepping <i class="g-slow"></i>slow <i class="g-idle"></i>waiting <i class="g-dead"></i>silent <i class="g-flag"></i>Fuse flagged</span></header>
+      <div id="heat" class="heat" role="img" aria-label="1,024 GPUs, 8 per node"></div>
+      <div class="pipe" id="pipe" aria-label="Fuse pipeline">
+        <div class="st" data-s="logs"><b>Logs</b><span>~180 lines / 10 s</span></div>
+        <div class="st" data-s="filter"><b>Filter</b><span>plain code</span></div>
+        <div class="st" data-s="watch"><b>Watch</b><span>fast model</span></div>
+        <div class="st" data-s="diagnose"><b>Diagnose</b><span>Nexus Auto</span></div>
+        <div class="st" data-s="guard"><b>Safety check</b><span>plain code</span></div>
+        <div class="st" data-s="human"><b>Human</b><span>approves</span></div>
+      </div>
+    </article>
+
+    <article class="card incident">
+      <header class="ch"><h2>Active incident</h2><span class="sev" id="sev">none</span></header>
+      <div id="notes"></div>
+      <div id="vbody" class="vbody"><p class="muted">Pick a failure and press <b>Run</b>. The cluster replays at 10x. Fuse wakes when something breaks, names the root cause, shows the exact log lines, and proposes one fix from an approved playbook. Nothing runs until you approve.</p></div>
+    </article>
   </section>
 
-  <section class="panel logs">
-    <h2>Live logs <span class="muted" id="tick">tick 0</span></h2>
-    <div id="log" class="log" tabindex="0" aria-label="Log stream"></div>
+  <section class="row b">
+    <article class="card logs">
+      <header class="ch"><h2>Live logs</h2><span class="muted">dim = routine (dropped before the model) · bright = kept · amber = evidence</span></header>
+      <div id="log" class="log" tabindex="0" aria-label="Log stream"></div>
+    </article>
+    <article class="card route">
+      <header class="ch"><h2>Nexus routing</h2><button id="race" class="ghost">Race: Ultra-fast vs Standard</button></header>
+      <div id="race-out" class="race"></div>
+      <div class="tbl"><table><thead><tr><th>Step</th><th>Model Nexus used</th><th class="r">ms</th><th class="r">tokens</th></tr></thead><tbody id="ledger"><tr><td colspan="4" class="muted">No calls yet</td></tr></tbody></table></div>
+    </article>
   </section>
-
-  <section class="panel verdict" id="verdict">
-    <h2>Diagnosis</h2>
-    <div id="vbody" class="vbody idle">
-      <p class="muted">Pick a failure above. Fuse reads every line as it lands. Plain code drops the routine noise, a fast open model watches the rest, and when something breaks the diagnoser names the root cause and the safest fix. You approve. Nothing runs on its own.</p>
-    </div>
-  </section>
-
-  <section class="panel ledger">
-    <h2>Nexus routing <button id="race" class="ghost">Race: Ultra-fast vs Standard</button></h2>
-    <div id="race-out" class="race"></div>
-    <table><thead><tr><th>Step</th><th>Model Nexus used</th><th class="r">ms</th><th class="r">tokens</th></tr></thead><tbody id="ledger"></tbody></table>
-  </section>
-</main>
+  <footer class="foot">Simulated cluster, real log formats (NVIDIA Xid, NCCL, Mellanox, PyTorch, DCGM). Real model calls on Fireworks. <a href="https://github.com/imprint-hash/fuse">Source, eval and method</a></footer>
+</div>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
