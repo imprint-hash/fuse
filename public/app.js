@@ -27,7 +27,13 @@ async function makeWeb() {
   ]);
   let live = !!health.live && !params.has('replay');
   const listeners = {};
-  const fake = { addEventListener(t, f) { (listeners[t] ||= []).push(f); } };
+  let hello = null;
+  const fake = {
+    addEventListener(t, f) {
+      (listeners[t] ||= []).push(f);
+      if (t === 'hello' && hello) setTimeout(() => f({ data: JSON.stringify(hello) }), 0);
+    },
+  };
   const emit = (t, d) => (listeners[t] || []).forEach((f) => f({ data: JSON.stringify(d) }));
   const ledger = [];
   let run = null;
@@ -41,7 +47,7 @@ async function makeWeb() {
     if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
     return j;
   };
-  setTimeout(() => emit('hello', { mode: live ? 'web-live' : 'replay', recordedAt: rec.recordedAt, models: rec.models, scenarios: demoList() }), 0);
+  hello = { mode: live ? 'web-live' : 'replay', recordedAt: rec.recordedAt, models: rec.models, scenarios: demoList() };
   const call = async (path) => {
     const u = new URL(path, location.href);
     const p = u.pathname;
