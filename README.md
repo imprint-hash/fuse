@@ -25,6 +25,8 @@ The on-call engineer for large training runs, at GPU clouds, AI labs and compani
 | Fuse, DeepSeek V4.1 Flash standard only | 36 / 36 | 0 | 1.8 s (p95 3.1 s) |
 | Rule book (what alert rules do today) | 13 / 36 | 0 (guard blocks them) | instant, but wrong |
 
+**How the eval works.** Each case is one scenario from `lib/sim.js` with a hidden answer (cause, node, GPU, fix, and for data failures the shard and checkpoint). Fuse sees the logs up to 20 seconds after the failure, the same bundle the live app sends. The answer key is never in the prompt. A case is correct only if cause, node and fix all match (and the shard and checkpoint for data failures). "Wrong but approvable" means the answer was wrong and the guard still let it through. An empty or broken reply counts as wrong and is blocked by the guard. Per-case outputs, models and latency are in `eval/results/*.json`.
+
 **Held-out test, damaged logs.** New seeds that were never used while writing the prompt, with 15% of lines lost, 10% duplicated, and lines shuffled within each 10-second window (the "incomplete data" case):
 
 | | Correct | Right node | Wrong but approvable | Typical time |
@@ -73,7 +75,7 @@ Where rules fail and Fuse does not:
 
 ## Run it
 
-Needs Node 22+. No npm packages.
+Needs Node 22+ and, for live calls, a Fireworks API key (a Nexus key works). No npm packages. Without a key it runs in rule-book mode; the website needs nothing.
 
 ```bash
 git clone https://github.com/imprint-hash/fuse && cd fuse
@@ -101,7 +103,8 @@ npm run eval:rules    # rule-book baseline, no key needed
 ## Business
 
 - **Who pays:** GPU clouds, AI labs and enterprises running their own training (the infra and ML-platform teams).
-- **Price:** per GPU per month (for example $2/GPU/month, so $2,048/month for a 1,024-GPU cluster). One hour of faster recovery on that cluster saves about $2,560.
+- **Price:** per GPU per month (for example $2/GPU/month, so $2,048/month for a 1,024-GPU cluster).
+- **Savings maths (an estimate, not a measured customer result):** 1,024 GPUs × $2.50/GPU-hour = $2,560/hour = $42.67/min while the job is stalled. If Fuse shortens diagnosis from X minutes to under 1 minute, it saves about $42.67 × X. We have not measured X on a real team; that is the first thing a design-partner pilot would measure.
 - **Next:** read-only connectors for Slurm/Kubernetes, DCGM and job logs; then actions through the scheduler's API behind the same guard and approval.
 
 ## How we used Fireworks Nexus
