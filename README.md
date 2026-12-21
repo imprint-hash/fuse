@@ -8,6 +8,8 @@ Fuse reads the whole log stream as it lands, finds the first real cause, and put
 
 Built for the Fireworks Ultra-fast Buildathon (Indie track, open-weight models only), on **Fireworks Nexus Auto**.
 
+**Try it: https://fuse-gpu.vercel.app** (website replay of a recorded live run, see below) · or run it live with your own key in one command.
+
 ![Fuse control room](docs/fuse.png)
 
 ## Who it's for
@@ -23,7 +25,16 @@ The on-call engineer for large training runs, at GPU clouds, AI labs and compani
 | Fuse, DeepSeek V4.1 Flash standard only | 36 / 36 | 0 | 1.8 s (p95 3.1 s) |
 | Rule book (what alert rules do today) | 13 / 36 | 0 (guard blocks them) | instant, but wrong |
 
-Reproduce: `npm test`, `npm run eval` (needs a Fireworks key) and `npm run eval:rules` (no key). Full per-case output is saved in `eval/results/`.
+**Held-out test, damaged logs.** New seeds that were never used while writing the prompt, with 15% of lines lost, 10% duplicated, and lines shuffled within each 10-second window (the "incomplete data" case):
+
+| | Correct | Right node | Wrong but approvable | Typical time |
+|---|---|---|---|---|
+| **Fuse, Nexus Auto** | **30 / 36 (83%)** | 33 / 36 | 3 (see below) | 1.7 s (p95 5.3 s) |
+| Rule book | 14 / 36 (39%) | | 0 | |
+
+Honest notes on the misses: in all 3 approvable misses the line naming the exact fault had been deleted from the logs, and Fuse still picked the right node and a safe fix (cordon, or a rollback). The other 3 got no usable answer (one network error, two empty replies) and the guard blocked them, so nothing could be approved.
+
+Reproduce: `npm test` (17 tests), `npm run eval`, `npm run eval:messy` (needs a Fireworks key) and `npm run eval:rules` (no key). Full per-case output is saved in `eval/results/`.
 
 Where rules fail and Fuse does not:
 - **A harmless warning fires first.** Real clusters always have one (a memory row remap, a link flap that recovered). Rules blame it. Fuse notes it, keeps the job running and keeps watching.
@@ -84,6 +95,7 @@ npm run eval:rules    # rule-book baseline, no key needed
 
 - **Simulated:** the cluster and the failures. No one can crash a real 1,024-GPU job on demand for a demo. The simulator (`lib/sim.js`) writes log lines in the real formats: NVIDIA driver Xid messages (79, 48, 74, 119, 63), NCCL watchdog and IB warnings, Mellanox link events, PyTorch OOM and elastic errors, DCGM health, NFS and ENOSPC errors. Every case has a known answer, which you can see in the "Answer key" drawer.
 - **Real:** every model call (Fireworks, model `auto`), the latency and token numbers, the guard and the eval.
+- **The website** (fuse-gpu.vercel.app) runs the same engine in your browser and replays the answers Nexus Auto gave in one recorded live run (`scripts/record.js` → `public/recorded.json`): same model names, latency and tokens. No key in the browser. To see fresh live calls, run it locally.
 - **Honest limits:** the test cases come from one simulator written for this project. The diagnoser prompt contains a short runbook (the kind of notes an infra team already keeps). Real clusters will produce failures it has not seen; that is why the guard and human approval exist.
 
 ## Business
@@ -111,7 +123,11 @@ lib/signals.js     plain-code filter, tripwires, perf table
 lib/fuse.js        prompts, diagnoser, guard, rule-book baseline, scoring
 lib/llm.js         tiny Fireworks client + routing ledger
 public/            control-room UI (no framework)
-eval/run.js        36-case evaluation
+lib/engine.js      the watch/diagnose/guard loop (shared by server, website and recorder)
+lib/core.js        bundle, guard, playbook, rule book, scoring (pure JS)
+scripts/record.js  records one live run of every demo for the website
+eval/run.js        36-case evaluation (+ --messy held-out, damaged logs)
+test/robustness.test.js  model down, garbage reply, invented node, slow model, harmless-then-real
 test/guard.test.js 12 safety-check tests (written through Nexus)
 ```
 

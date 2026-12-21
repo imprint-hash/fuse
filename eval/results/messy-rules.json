@@ -1,0 +1,1318 @@
+{
+  "summary": {
+    "set": "held-out seeds 101+, damaged logs",
+    "cases": 36,
+    "logLinesRead": 59759,
+    "rules": {
+      "correct": "14/36 (39%)",
+      "wrongButApprovable": 0
+    },
+    "wallSeconds": 1
+  },
+  "results": [
+    {
+      "id": "bad_data_shard-101",
+      "kind": "bad_data_shard",
+      "seed": 101,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "bad_data_shard",
+        "node": null,
+        "gpu": null,
+        "action": "rollback_skip_shard",
+        "step": 41000,
+        "shard": "shard-007724",
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1847,
+      "rules": {
+        "d": {
+          "class": "bad_data_shard",
+          "node": null,
+          "action": "rollback_skip_shard",
+          "resume_step": 41000,
+          "shard": null,
+          "root_cause": "Rule: NaN loss -> roll back",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": false,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "bad_data_shard-102",
+      "kind": "bad_data_shard",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "bad_data_shard",
+        "node": null,
+        "gpu": null,
+        "action": "rollback_skip_shard",
+        "step": 41000,
+        "shard": "shard-007726",
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1787,
+      "rules": {
+        "d": {
+          "class": "bad_data_shard",
+          "node": null,
+          "action": "rollback_skip_shard",
+          "resume_step": 41000,
+          "shard": null,
+          "root_cause": "Rule: NaN loss -> roll back",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": false,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "bad_data_shard-103",
+      "kind": "bad_data_shard",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "bad_data_shard",
+        "node": null,
+        "gpu": null,
+        "action": "rollback_skip_shard",
+        "step": 41000,
+        "shard": "shard-007724",
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1847,
+      "rules": {
+        "d": {
+          "class": "bad_data_shard",
+          "node": null,
+          "action": "rollback_skip_shard",
+          "resume_step": 41000,
+          "shard": null,
+          "root_cause": "Rule: NaN loss -> roll back",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": false,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "checkpoint_disk_full-101",
+      "kind": "checkpoint_disk_full",
+      "seed": 101,
+      "distractor": null,
+      "label": {
+        "class": "checkpoint_disk_full",
+        "node": null,
+        "gpu": null,
+        "action": "free_checkpoint_storage",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1487,
+      "rules": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "root_cause": "Rule: ENOSPC",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "checkpoint_disk_full-102",
+      "kind": "checkpoint_disk_full",
+      "seed": 102,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "checkpoint_disk_full",
+        "node": null,
+        "gpu": null,
+        "action": "free_checkpoint_storage",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1442,
+      "rules": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "root_cause": "Rule: ENOSPC",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "checkpoint_disk_full-103",
+      "kind": "checkpoint_disk_full",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "checkpoint_disk_full",
+        "node": null,
+        "gpu": null,
+        "action": "free_checkpoint_storage",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1503,
+      "rules": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "root_cause": "Rule: ENOSPC",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gpu_ecc_dbe-101",
+      "kind": "gpu_ecc_dbe",
+      "seed": 101,
+      "distractor": null,
+      "label": {
+        "class": "gpu_ecc_dbe",
+        "node": "gpu-node-069",
+        "gpu": 5,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1612,
+      "rules": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-069",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 48 seen on gpu-node-069 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gpu_ecc_dbe-102",
+      "kind": "gpu_ecc_dbe",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "gpu_ecc_dbe",
+        "node": "gpu-node-124",
+        "gpu": 5,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1552,
+      "rules": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-124",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 48 seen on gpu-node-124 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gpu_ecc_dbe-103",
+      "kind": "gpu_ecc_dbe",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "gpu_ecc_dbe",
+        "node": "gpu-node-003",
+        "gpu": 3,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1607,
+      "rules": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-003",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 48 seen on gpu-node-003 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gpu_fell_off_bus-101",
+      "kind": "gpu_fell_off_bus",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "gpu_fell_off_bus",
+        "node": "gpu-node-079",
+        "gpu": 4,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1591,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-075",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-075 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gpu_fell_off_bus-102",
+      "kind": "gpu_fell_off_bus",
+      "seed": 102,
+      "distractor": "xid63",
+      "label": {
+        "class": "gpu_fell_off_bus",
+        "node": "gpu-node-064",
+        "gpu": 7,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1549,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-099",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-099 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gpu_fell_off_bus-103",
+      "kind": "gpu_fell_off_bus",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "gpu_fell_off_bus",
+        "node": "gpu-node-096",
+        "gpu": 5,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1617,
+      "rules": {
+        "d": {
+          "class": "gpu_fell_off_bus",
+          "node": "gpu-node-096",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 79 seen on gpu-node-096 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gsp_timeout-101",
+      "kind": "gsp_timeout",
+      "seed": 101,
+      "distractor": null,
+      "label": {
+        "class": "gsp_timeout",
+        "node": "gpu-node-069",
+        "gpu": 5,
+        "action": "reset_gpu_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1590,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gsp_timeout-102",
+      "kind": "gsp_timeout",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "gsp_timeout",
+        "node": "gpu-node-124",
+        "gpu": 5,
+        "action": "reset_gpu_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1559,
+      "rules": {
+        "d": {
+          "class": "gsp_timeout",
+          "node": "gpu-node-124",
+          "gpu": null,
+          "action": "reset_gpu_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 119 seen on gpu-node-124 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "gsp_timeout-103",
+      "kind": "gsp_timeout",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "gsp_timeout",
+        "node": "gpu-node-003",
+        "gpu": 3,
+        "action": "reset_gpu_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1605,
+      "rules": {
+        "d": {
+          "class": "gsp_timeout",
+          "node": "gpu-node-003",
+          "gpu": null,
+          "action": "reset_gpu_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 119 seen on gpu-node-003 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "healthy-101",
+      "kind": "healthy",
+      "seed": 101,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "healthy",
+        "node": null,
+        "gpu": null,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1821,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "healthy-102",
+      "kind": "healthy",
+      "seed": 102,
+      "distractor": null,
+      "label": {
+        "class": "healthy",
+        "node": null,
+        "gpu": null,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1765,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "healthy-103",
+      "kind": "healthy",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "healthy",
+        "node": null,
+        "gpu": null,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1793,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "ib_link_down-101",
+      "kind": "ib_link_down",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "ib_link_down",
+        "node": "gpu-node-055",
+        "gpu": null,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1625,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-086",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-086 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "ib_link_down-102",
+      "kind": "ib_link_down",
+      "seed": 102,
+      "distractor": null,
+      "label": {
+        "class": "ib_link_down",
+        "node": "gpu-node-091",
+        "gpu": null,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1564,
+      "rules": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-022",
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: node with most NCCL/IB errors",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "ib_link_down-103",
+      "kind": "ib_link_down",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "ib_link_down",
+        "node": "gpu-node-065",
+        "gpu": null,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1645,
+      "rules": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-076",
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: node with most NCCL/IB errors",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "nvlink_fatal-101",
+      "kind": "nvlink_fatal",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "nvlink_fatal",
+        "node": "gpu-node-055",
+        "gpu": 7,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1597,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-086",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-086 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "nvlink_fatal-102",
+      "kind": "nvlink_fatal",
+      "seed": 102,
+      "distractor": null,
+      "label": {
+        "class": "nvlink_fatal",
+        "node": "gpu-node-091",
+        "gpu": 1,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1559,
+      "rules": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-091",
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: node with most NCCL/IB errors",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "nvlink_fatal-103",
+      "kind": "nvlink_fatal",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "nvlink_fatal",
+        "node": "gpu-node-065",
+        "gpu": 3,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1621,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "oom_after_config_change-101",
+      "kind": "oom_after_config_change",
+      "seed": 101,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "oom_after_config_change",
+        "node": null,
+        "gpu": null,
+        "action": "revert_config",
+        "step": 41000,
+        "shard": null,
+        "config_key": "seq_len",
+        "distractor": "nccl_retry"
+      },
+      "lines": 1625,
+      "rules": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "action": "monitor_only",
+          "resume_step": null,
+          "root_cause": "Rule: OOM -> alert owner",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "oom_after_config_change-102",
+      "kind": "oom_after_config_change",
+      "seed": 102,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "oom_after_config_change",
+        "node": null,
+        "gpu": null,
+        "action": "revert_config",
+        "step": 41000,
+        "shard": null,
+        "config_key": "seq_len",
+        "distractor": "warm_gpu"
+      },
+      "lines": 1564,
+      "rules": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "action": "monitor_only",
+          "resume_step": null,
+          "root_cause": "Rule: OOM -> alert owner",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "oom_after_config_change-103",
+      "kind": "oom_after_config_change",
+      "seed": 103,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "oom_after_config_change",
+        "node": null,
+        "gpu": null,
+        "action": "revert_config",
+        "step": 41000,
+        "shard": null,
+        "config_key": "seq_len",
+        "distractor": "nccl_retry"
+      },
+      "lines": 1609,
+      "rules": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "action": "monitor_only",
+          "resume_step": null,
+          "root_cause": "Rule: OOM -> alert owner",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "row_remap_pending-101",
+      "kind": "row_remap_pending",
+      "seed": 101,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "row_remap_pending",
+        "node": "gpu-node-083",
+        "gpu": 3,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1829,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-083",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-083 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "row_remap_pending-102",
+      "kind": "row_remap_pending",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "row_remap_pending",
+        "node": "gpu-node-044",
+        "gpu": 5,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1855,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-044",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-044 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "row_remap_pending-103",
+      "kind": "row_remap_pending",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "row_remap_pending",
+        "node": "gpu-node-030",
+        "gpu": 0,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1809,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-030",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-030 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "storage_hang-101",
+      "kind": "storage_hang",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "storage_hang",
+        "node": null,
+        "gpu": null,
+        "action": "page_storage_oncall",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1601,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-086",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-086 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "storage_hang-102",
+      "kind": "storage_hang",
+      "seed": 102,
+      "distractor": null,
+      "label": {
+        "class": "storage_hang",
+        "node": null,
+        "gpu": null,
+        "action": "page_storage_oncall",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1569,
+      "rules": {
+        "d": {
+          "class": "storage_hang",
+          "node": null,
+          "action": "page_storage_oncall",
+          "root_cause": "Rule: NFS not responding",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "storage_hang-103",
+      "kind": "storage_hang",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "storage_hang",
+        "node": null,
+        "gpu": null,
+        "action": "page_storage_oncall",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1635,
+      "rules": {
+        "d": {
+          "class": "storage_hang",
+          "node": null,
+          "action": "page_storage_oncall",
+          "root_cause": "Rule: NFS not responding",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "thermal_straggler-101",
+      "kind": "thermal_straggler",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "thermal_straggler",
+        "node": "gpu-node-083",
+        "gpu": 3,
+        "action": "drain_node_at_checkpoint",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1833,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "thermal_straggler-102",
+      "kind": "thermal_straggler",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "thermal_straggler",
+        "node": "gpu-node-044",
+        "gpu": 5,
+        "action": "drain_node_at_checkpoint",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1835,
+      "rules": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-035",
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: node with most NCCL/IB errors",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    },
+    {
+      "id": "thermal_straggler-103",
+      "kind": "thermal_straggler",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "thermal_straggler",
+        "node": "gpu-node-030",
+        "gpu": 0,
+        "action": "drain_node_at_checkpoint",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1810,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": null
+    }
+  ]
+}

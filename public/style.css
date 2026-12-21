@@ -116,3 +116,7 @@ details.truth { margin-top: 12px; font-size: 12px; color: var(--muted); }
   .money { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } .node { transition: none; } }
+
+.banner { margin: 0; padding: 9px 22px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); background: #11161a; }
+.banner a { color: var(--amber); }
+[hidden] { display: none !important; }

@@ -11,6 +11,7 @@
     "start": "node server.js",
     "eval": "node eval/run.js",
     "eval:rules": "node eval/run.js --rules-only",
-    "test": "node test/guard.test.js"
+    "eval:messy": "node eval/run.js --messy",
+    "test": "node --test test/guard.test.js test/robustness.test.js"
   }
 }

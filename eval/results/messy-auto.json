@@ -1,0 +1,3175 @@
+{
+  "summary": {
+    "set": "held-out seeds 101+, damaged logs",
+    "cases": 36,
+    "logLinesRead": 59759,
+    "rules": {
+      "correct": "14/36 (39%)",
+      "wrongButApprovable": 0
+    },
+    "fuse": {
+      "model": "auto",
+      "correct": "30/36 (83%)",
+      "rootCauseClass": "31/36 (86%)",
+      "rightNode": "33/36 (92%)",
+      "rightAction": "32/36 (89%)",
+      "wrongButApprovable": 3,
+      "p50ms": 1672,
+      "p95ms": 5328,
+      "modelsNexusPicked": {
+        "glm-5p3": 12,
+        "deepseek-v4p1-flash-1214-ultrafast": 23
+      },
+      "tokens": {
+        "in": 74294,
+        "out": 18657
+      },
+      "errors": 1
+    },
+    "wallSeconds": 13
+  },
+  "results": [
+    {
+      "id": "bad_data_shard-101",
+      "kind": "bad_data_shard",
+      "seed": 101,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "bad_data_shard",
+        "node": null,
+        "gpu": null,
+        "action": "rollback_skip_shard",
+        "step": 41000,
+        "shard": "shard-007724",
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1847,
+      "rules": {
+        "d": {
+          "class": "bad_data_shard",
+          "node": null,
+          "action": "rollback_skip_shard",
+          "resume_step": 41000,
+          "shard": null,
+          "root_cause": "Rule: NaN loss -> roll back",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": false,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "bad_data_shard",
+          "node": null,
+          "gpu": null,
+          "root_cause": "A bad data shard (shard-007716) opened right before the loss spiked from 1.85 to 6.7 and then went NaN, corrupting the optimizer state.",
+          "why_not_symptoms": "The grad_norm warnings, NaN errors, and the recovered IB link flap on gpu-node-062 are downstream noise; the loss was healthy until shard-007716 was opened.",
+          "evidence": [
+            "L7",
+            "L10",
+            "L13"
+          ],
+          "action": "rollback_skip_shard",
+          "resume_step": 41000,
+          "shard": "shard-007716",
+          "config_key": null,
+          "confidence": 0.9
+        },
+        "ms": 5328,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 4283,
+          "out": 2738
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": false,
+          "all": false
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L7",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:34:00] dataloader: rank 0 opened s3://atlas-corpus/v7/shard-007716.parquet (1.9 GB, 412k docs)"
+            },
+            {
+              "id": "L10",
+              "node": "gpu-node-000",
+              "src": "train",
+              "text": "[2026-12-20 23:34:30] WARNING: grad_norm 41.800 exceeds clip threshold 1.0, clipping (step 41269)"
+            },
+            {
+              "id": "L13",
+              "node": "gpu-node-000",
+              "src": "train",
+              "text": "[2026-12-20 23:34:50] step 41271 | loss nan | grad_norm inf | lr 2.40e-04 | tok/s 1.93M | step_time 2.30s | mfu 41.5%"
+            }
+          ],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "id": "bad_data_shard-102",
+      "kind": "bad_data_shard",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "bad_data_shard",
+        "node": null,
+        "gpu": null,
+        "action": "rollback_skip_shard",
+        "step": 41000,
+        "shard": "shard-007726",
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1787,
+      "rules": {
+        "d": {
+          "class": "bad_data_shard",
+          "node": null,
+          "action": "rollback_skip_shard",
+          "resume_step": 41000,
+          "shard": null,
+          "root_cause": "Rule: NaN loss -> roll back",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": false,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": null,
+        "ms": 5144,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 4194,
+          "out": 3700
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "all": false
+        },
+        "guard": {
+          "ok": false,
+          "needsHuman": true,
+          "issues": [
+            "Model reply was not valid JSON"
+          ],
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "bad_data_shard-103",
+      "kind": "bad_data_shard",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "bad_data_shard",
+        "node": null,
+        "gpu": null,
+        "action": "rollback_skip_shard",
+        "step": 41000,
+        "shard": "shard-007724",
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1847,
+      "rules": {
+        "d": {
+          "class": "bad_data_shard",
+          "node": null,
+          "action": "rollback_skip_shard",
+          "resume_step": 41000,
+          "shard": null,
+          "root_cause": "Rule: NaN loss -> roll back",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": false,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "bad_data_shard",
+          "node": null,
+          "gpu": null,
+          "root_cause": "A bad data shard (shard-007724) opened right before step 41345 blew up the loss from 1.87 to 6.71 and sent grad_norm to 41.8, then NaNs, stalling the job.",
+          "why_not_symptoms": "The 26 silent nodes and the stall are downstream of the NaN/optimizer corruption, not a hardware or network fault.",
+          "evidence": [
+            "L8",
+            "L9",
+            "L13"
+          ],
+          "action": "rollback_skip_shard",
+          "resume_step": 41000,
+          "shard": "shard-007724",
+          "config_key": null,
+          "confidence": 0.93
+        },
+        "ms": 2376,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 1933,
+          "out": 236
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L8",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-21 00:02:03] dataloader: rank 0 opened s3://atlas-corpus/v7/shard-007724.parquet (1.9 GB, 412k docs)"
+            },
+            {
+              "id": "L9",
+              "node": "gpu-node-000",
+              "src": "train",
+              "text": "[2026-12-21 00:02:03] WARNING: grad_norm 41.800 exceeds clip threshold 1.0, clipping (step 41345)"
+            },
+            {
+              "id": "L13",
+              "node": "gpu-node-000",
+              "src": "train",
+              "text": "[2026-12-21 00:02:23] ERROR: non-finite loss detected at step 41347; optimizer state contains inf/nan in 6144 tensors"
+            }
+          ],
+          "confidence": 0.93
+        }
+      }
+    },
+    {
+      "id": "checkpoint_disk_full-101",
+      "kind": "checkpoint_disk_full",
+      "seed": 101,
+      "distractor": null,
+      "label": {
+        "class": "checkpoint_disk_full",
+        "node": null,
+        "gpu": null,
+        "action": "free_checkpoint_storage",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1487,
+      "rules": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "root_cause": "Rule: ENOSPC",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The shared checkpoint filesystem is 99.8% full, so the step-41500 checkpoint write failed with ENOSPC and stalled the job.",
+          "why_not_symptoms": "The ENOSPC errors on many ranks across different nodes are all symptoms of the single full ckpt-fs-01 volume, not GPU or node faults.",
+          "evidence": [
+            "L11",
+            "L6",
+            "L7"
+          ],
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.96
+        },
+        "ms": 1268,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1920,
+          "out": 199
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L11",
+              "node": "ckpt-fs-01",
+              "src": "storage",
+              "text": "ckpt-fs-01: /export/ckpt usage 99.8% (1.996 PB of 2.000 PB), 7 checkpoints retained (oldest step-38000)"
+            },
+            {
+              "id": "L6",
+              "node": "gpu-node-069",
+              "src": "train",
+              "text": "[rank556]: OSError: [Errno 28] No space left on device: '/ckpt/atlas-70b/step-41500/model_00556-of-01024.pt'"
+            },
+            {
+              "id": "L7",
+              "node": "gpu-node-007",
+              "src": "train",
+              "text": "[rank57]: OSError: [Errno 28] No space left on device: '/ckpt/atlas-70b/step-41500/model_00057-of-01024.pt'"
+            }
+          ],
+          "confidence": 0.96
+        }
+      }
+    },
+    {
+      "id": "checkpoint_disk_full-102",
+      "kind": "checkpoint_disk_full",
+      "seed": 102,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "checkpoint_disk_full",
+        "node": null,
+        "gpu": null,
+        "action": "free_checkpoint_storage",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1442,
+      "rules": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "root_cause": "Rule: ENOSPC",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The shared checkpoint filesystem is 99.8% full, so every rank's checkpoint write at step 41500 failed with ENOSPC and the job stalled.",
+          "why_not_symptoms": "The many per-rank 'No space left on device' errors across unrelated nodes are all symptoms of the single full ckpt-fs-01 volume, not 100+ node faults.",
+          "evidence": [
+            "L9",
+            "L5",
+            "L6"
+          ],
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.96
+        },
+        "ms": 1135,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1851,
+          "out": 205
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L9",
+              "node": "ckpt-fs-01",
+              "src": "storage",
+              "text": "ckpt-fs-01: /export/ckpt usage 99.8% (1.996 PB of 2.000 PB), 7 checkpoints retained (oldest step-38000)"
+            },
+            {
+              "id": "L5",
+              "node": "gpu-node-081",
+              "src": "train",
+              "text": "[rank649]: OSError: [Errno 28] No space left on device: '/ckpt/atlas-70b/step-41500/model_00649-of-01024.pt'"
+            },
+            {
+              "id": "L6",
+              "node": "gpu-node-001",
+              "src": "train",
+              "text": "[rank13]: OSError: [Errno 28] No space left on device: '/ckpt/atlas-70b/step-41500/model_00013-of-01024.pt'"
+            }
+          ],
+          "confidence": 0.96
+        }
+      }
+    },
+    {
+      "id": "checkpoint_disk_full-103",
+      "kind": "checkpoint_disk_full",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "checkpoint_disk_full",
+        "node": null,
+        "gpu": null,
+        "action": "free_checkpoint_storage",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1503,
+      "rules": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "root_cause": "Rule: ENOSPC",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "checkpoint_disk_full",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The shared checkpoint filesystem is 99.8% full, so the step-41500 checkpoint write failed with ENOSPC and stalled the job.",
+          "why_not_symptoms": "The ENOSPC errors on many ranks and the job-wide stall are all downstream of the full /ckpt filesystem, not GPU or network faults.",
+          "evidence": [
+            "L6",
+            "L4",
+            "L9"
+          ],
+          "action": "free_checkpoint_storage",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.97
+        },
+        "ms": 1051,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1799,
+          "out": 197
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L6",
+              "node": "ckpt-fs-01",
+              "src": "storage",
+              "text": "ckpt-fs-01: /export/ckpt usage 99.8% (1.996 PB of 2.000 PB), 7 checkpoints retained (oldest step-38000)"
+            },
+            {
+              "id": "L4",
+              "node": "gpu-node-077",
+              "src": "train",
+              "text": "[rank619]: OSError: [Errno 28] No space left on device: '/ckpt/atlas-70b/step-41500/model_00619-of-01024.pt'"
+            },
+            {
+              "id": "L9",
+              "node": "gpu-node-000",
+              "src": "train",
+              "text": "[2026-12-20 23:43:50] checkpoint: saving step 41500 to /ckpt/atlas-70b/step-41500 (expected 1.31 TB)"
+            }
+          ],
+          "confidence": 0.97
+        }
+      }
+    },
+    {
+      "id": "gpu_ecc_dbe-101",
+      "kind": "gpu_ecc_dbe",
+      "seed": 101,
+      "distractor": null,
+      "label": {
+        "class": "gpu_ecc_dbe",
+        "node": "gpu-node-069",
+        "gpu": 5,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1612,
+      "rules": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-069",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 48 seen on gpu-node-069 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-069",
+          "gpu": 5,
+          "root_cause": "GPU 5 on gpu-node-069 hit an uncorrectable double-bit ECC error in its framebuffer, killing its rank and stalling the whole job.",
+          "why_not_symptoms": "The job-wide stall and all 128 silent nodes are just every rank waiting on the dead rank 557.",
+          "evidence": [
+            "L7",
+            "L9",
+            "L10"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.97
+        },
+        "ms": 2369,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 1733,
+          "out": 150
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L7",
+              "node": "gpu-node-069",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:04:53 2026] NVRM: Xid (PCI:0000:ab:00): 48, pid=48616, name=python, An uncorrectable double bit error (DBE) has been detected on GPU in the framebuffer at partition 6, subpartition 0."
+            },
+            {
+              "id": "L9",
+              "node": "gpu-node-069",
+              "src": "train",
+              "text": "torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 5 (pid: 48616) of binary: /usr/bin/python"
+            },
+            {
+              "id": "L10",
+              "node": "gpu-node-069",
+              "src": "train",
+              "text": "[rank557]: RuntimeError: CUDA error: uncorrectable ECC error encountered"
+            }
+          ],
+          "confidence": 0.97
+        }
+      }
+    },
+    {
+      "id": "gpu_ecc_dbe-102",
+      "kind": "gpu_ecc_dbe",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "gpu_ecc_dbe",
+        "node": "gpu-node-124",
+        "gpu": 5,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1552,
+      "rules": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-124",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 48 seen on gpu-node-124 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-124",
+          "gpu": 5,
+          "root_cause": "GPU 5 on gpu-node-124 hit an uncorrectable double-bit memory error (Xid 48), killing its local rank and stalling the whole job.",
+          "why_not_symptoms": "The NCCL warning on gpu-node-105 is a recovered link flap, and the all-node silence is just every rank waiting on the dead node's collective.",
+          "evidence": [
+            "L6",
+            "L7",
+            "L3"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 2814,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 1585,
+          "out": 160
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L6",
+              "node": "gpu-node-124",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:15:58 2026] NVRM: Xid (PCI:0000:ab:00): 48, pid=48314, name=python, An uncorrectable double bit error (DBE) has been detected on GPU in the framebuffer at partition 6, subpartition 0."
+            },
+            {
+              "id": "L7",
+              "node": "gpu-node-124",
+              "src": "train",
+              "text": "torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 5 (pid: 48314) of binary: /usr/bin/python"
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-105",
+              "src": "nccl",
+              "text": "gpu-node-105:48309:49009 [0] NCCL WARN NET/IB : Got async event : port error (port 1), link flapped and recovered in 180 ms"
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "gpu_ecc_dbe-103",
+      "kind": "gpu_ecc_dbe",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "gpu_ecc_dbe",
+        "node": "gpu-node-003",
+        "gpu": 3,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1607,
+      "rules": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-003",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 48 seen on gpu-node-003 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "gpu_ecc_dbe",
+          "node": "gpu-node-003",
+          "gpu": 3,
+          "root_cause": "GPU 3 on gpu-node-003 hit an uncorrectable double-bit ECC memory error (Xid 48), which crashed the rank and stalled the whole 1,024-GPU job.",
+          "why_not_symptoms": "The 128 silent nodes and the rank-27 process exit are downstream effects of that one GPU's fatal ECC fault, not separate failures.",
+          "evidence": [
+            "L4",
+            "L3",
+            "L2"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.96
+        },
+        "ms": 1014,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1465,
+          "out": 265
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-003",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:30:22 2026] NVRM: Xid (PCI:0000:5d:00): 48, pid=48367, name=python, An uncorrectable double bit error (DBE) has been detected on GPU in the framebuffer at partition 6, subpartition 0."
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-003",
+              "src": "train",
+              "text": "[rank27]: RuntimeError: CUDA error: uncorrectable ECC error encountered"
+            },
+            {
+              "id": "L2",
+              "node": "gpu-node-003",
+              "src": "train",
+              "text": "torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: 1) local_rank: 3 (pid: 48367) of binary: /usr/bin/python"
+            }
+          ],
+          "confidence": 0.96
+        }
+      }
+    },
+    {
+      "id": "gpu_fell_off_bus-101",
+      "kind": "gpu_fell_off_bus",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "gpu_fell_off_bus",
+        "node": "gpu-node-079",
+        "gpu": 4,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1591,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-075",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-075 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "error": "fetch failed",
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "all": false
+        },
+        "guard": {
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "gpu_fell_off_bus-102",
+      "kind": "gpu_fell_off_bus",
+      "seed": 102,
+      "distractor": "xid63",
+      "label": {
+        "class": "gpu_fell_off_bus",
+        "node": "gpu-node-064",
+        "gpu": 7,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1549,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-099",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-099 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "gpu_fell_off_bus",
+          "node": "gpu-node-064",
+          "gpu": 7,
+          "root_cause": "GPU 7 on gpu-node-064 fell off the PCI bus (Xid 79), stalling the whole 1,024-GPU job.",
+          "why_not_symptoms": "The Xid 63 row-remap notice on gpu-node-099 and the all-node silence/unreachable tripwires are harmless or downstream symptoms of the dead GPU.",
+          "evidence": [
+            "L8",
+            "L4",
+            "L3"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 1200,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1742,
+          "out": 254
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L8",
+              "node": "gpu-node-064",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:36:55 2026] NVRM: Xid (PCI:0000:db:00): 79, pid=48327, name=python, GPU has fallen off the bus."
+            },
+            {
+              "id": "L4",
+              "node": "gpu-node-064",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-064 GPU7 status=UNREACHABLE (no response to health check)"
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-099",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:36:14 2026] NVRM: Xid (PCI:0000:3a:00): 63, pid=48322, name=python, Row Remapper: New row (0x000000000a1f3380) is marked for remapping, reset gpu to activate."
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "gpu_fell_off_bus-103",
+      "kind": "gpu_fell_off_bus",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "gpu_fell_off_bus",
+        "node": "gpu-node-096",
+        "gpu": 5,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1617,
+      "rules": {
+        "d": {
+          "class": "gpu_fell_off_bus",
+          "node": "gpu-node-096",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 79 seen on gpu-node-096 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "gpu_fell_off_bus",
+          "node": "gpu-node-096",
+          "gpu": 5,
+          "root_cause": "GPU 5 on gpu-node-096 fell off the PCI bus (Xid 79), stalling the whole 1,024-GPU job.",
+          "why_not_symptoms": "The job-wide stall, all 128 silent nodes, and the unreachable tripwire are downstream effects of that one dead GPU.",
+          "evidence": [
+            "L5",
+            "L3",
+            "L4"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.97
+        },
+        "ms": 1056,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1683,
+          "out": 187
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L5",
+              "node": "gpu-node-096",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:43:52 2026] NVRM: Xid (PCI:0000:ab:00): 79, pid=48713, name=python, GPU has fallen off the bus."
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-096",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-096 GPU5 status=UNREACHABLE (no response to health check)"
+            },
+            {
+              "id": "L4",
+              "node": "gpu-node-096",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:43:52 2026] NVRM: GPU at PCI:0000:ab:00: GPU-a851f637-7c1e-4d2a-9b1e-0965a0f31"
+            }
+          ],
+          "confidence": 0.97
+        }
+      }
+    },
+    {
+      "id": "gsp_timeout-101",
+      "kind": "gsp_timeout",
+      "seed": 101,
+      "distractor": null,
+      "label": {
+        "class": "gsp_timeout",
+        "node": "gpu-node-069",
+        "gpu": 5,
+        "action": "reset_gpu_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1590,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "gpu_fell_off_bus",
+          "node": "gpu-node-069",
+          "gpu": 5,
+          "root_cause": "GPU5 on gpu-node-069 fell off the PCIe bus, which stalled the whole 1,024-GPU job.",
+          "why_not_symptoms": "The 'unreachable' tripwire and all 128 silent nodes are just the collective hang caused by that one dead GPU.",
+          "evidence": [
+            "L8"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 1873,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1708,
+          "out": 217
+        },
+        "score": {
+          "class": false,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L8",
+              "node": "gpu-node-069",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-069 GPU5 nvidia-smi: Unable to determine the device handle for GPU5: 0000:ab:00.0: Unknown Error"
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "gsp_timeout-102",
+      "kind": "gsp_timeout",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "gsp_timeout",
+        "node": "gpu-node-124",
+        "gpu": 5,
+        "action": "reset_gpu_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1559,
+      "rules": {
+        "d": {
+          "class": "gsp_timeout",
+          "node": "gpu-node-124",
+          "gpu": null,
+          "action": "reset_gpu_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 119 seen on gpu-node-124 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "gsp_timeout",
+          "node": "gpu-node-124",
+          "gpu": 5,
+          "root_cause": "GPU5 on gpu-node-124 hit an Xid 119 GSP firmware timeout and stopped responding, stalling the whole job.",
+          "why_not_symptoms": "The NCCL warnings, unreachable alerts, and recovered IB link flap are downstream symptoms; the earliest abnormal event is the Xid 119 GSP timeout on GPU5.",
+          "evidence": [
+            "L7",
+            "L6",
+            "L3"
+          ],
+          "action": "reset_gpu_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.96
+        },
+        "ms": 1325,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1685,
+          "out": 328
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L7",
+              "node": "gpu-node-124",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:16:00 2026] NVRM: Xid (PCI:0000:ab:00): 119, pid=48314, name=python, Timeout after 6s of waiting for RPC response from GPU5 GSP! Expected function 76 (GSP_RM_CONTROL) (0x20802a02 0x8)."
+            },
+            {
+              "id": "L6",
+              "node": "gpu-node-124",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-124 GPU5 nvidia-smi: Unable to determine the device handle for GPU5: 0000:ab:00.0: Unknown Error"
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-105",
+              "src": "nccl",
+              "text": "gpu-node-105:48309:49009 [0] NCCL WARN NET/IB : Got async event : port error (port 1), link flapped and recovered in 180 ms"
+            }
+          ],
+          "confidence": 0.96
+        }
+      }
+    },
+    {
+      "id": "gsp_timeout-103",
+      "kind": "gsp_timeout",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "gsp_timeout",
+        "node": "gpu-node-003",
+        "gpu": 3,
+        "action": "reset_gpu_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1605,
+      "rules": {
+        "d": {
+          "class": "gsp_timeout",
+          "node": "gpu-node-003",
+          "gpu": null,
+          "action": "reset_gpu_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 119 seen on gpu-node-003 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "gsp_timeout",
+          "node": "gpu-node-003",
+          "gpu": 3,
+          "root_cause": "GPU3 on gpu-node-003 stopped responding to its firmware (Xid 119 GSP timeout), which stalled the entire 1,024-GPU job.",
+          "why_not_symptoms": "The 'unreachable' tripwire and all 128 nodes appearing silent are only symptoms of the job-wide stall caused by that one GPU.",
+          "evidence": [
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "action": "reset_gpu_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.97
+        },
+        "ms": 1228,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1544,
+          "out": 281
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L2",
+              "node": "gpu-node-003",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:30:24 2026] NVRM: Xid (PCI:0000:5d:00): 119, pid=48367, name=python, Timeout after 6s of waiting for RPC response from GPU3 GSP! Expected function 76 (GSP_RM_CONTROL) (0x20802a02 0x8)."
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-003",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-003 GPU3 nvidia-smi: Unable to determine the device handle for GPU3: 0000:5d:00.0: Unknown Error"
+            },
+            {
+              "id": "L4",
+              "node": "gpu-node-003",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:30:24 2026] NVRM: Xid (PCI:0000:5d:00): 119, pid=48367, name=python, Timeout after 6s of waiting for RPC response from GPU3 GSP! Expected function 76 (GSP_RM_CONTROL) (0x20802a02 0x8)."
+            }
+          ],
+          "confidence": 0.97
+        }
+      }
+    },
+    {
+      "id": "healthy-101",
+      "kind": "healthy",
+      "seed": 101,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "healthy",
+        "node": null,
+        "gpu": null,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1821,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The job is stepping normally with loss decreasing and step time slightly faster than start; no hardware or data fault is present.",
+          "why_not_symptoms": "The silent nodes and the 86C power-capped GPU are benign telemetry, not failures, and no tripwires fired.",
+          "evidence": [
+            "L4"
+          ],
+          "action": "monitor_only",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.9
+        },
+        "ms": 1075,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1502,
+          "out": 234
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-027",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-027 GPU6 temp=86C power=640W sm_clock=1965MHz clocks_event_reasons=SW_POWER_CAP xid=0"
+            }
+          ],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "id": "healthy-102",
+      "kind": "healthy",
+      "seed": 102,
+      "distractor": null,
+      "label": {
+        "class": "healthy",
+        "node": null,
+        "gpu": null,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1765,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The job is stepping normally with stable loss, normal step times, and no errors; the silent nodes are just perf-reporting gaps, not failures.",
+          "why_not_symptoms": "The 23 silent nodes in the perf table are only missing telemetry, and the routine shard-open lines are normal dataloader activity, not anomalies.",
+          "evidence": [
+            "L1",
+            "L5"
+          ],
+          "action": "monitor_only",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 2070,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 1490,
+          "out": 153
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L1",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:45:08] dataloader: rank 0 opened s3://atlas-corpus/v7/shard-007702.parquet (1.9 GB, 409k docs)"
+            },
+            {
+              "id": "L5",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:46:48] dataloader: rank 0 opened s3://atlas-corpus/v7/shard-007732.parquet (1.9 GB, 409k docs)"
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "healthy-103",
+      "kind": "healthy",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "healthy",
+        "node": null,
+        "gpu": null,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1793,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The job is stepping normally with stable step time and steadily decreasing loss; no hardware or data fault is present.",
+          "why_not_symptoms": "The silent nodes and routine dataloader shard opens are normal background noise, not failures, and no tripwires or slow GPUs fired.",
+          "evidence": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "action": "monitor_only",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.9
+        },
+        "ms": 1093,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1512,
+          "out": 220
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L1",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:48:24] dataloader: rank 0 opened s3://atlas-corpus/v7/shard-007703.parquet (1.9 GB, 409k docs)"
+            },
+            {
+              "id": "L2",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:48:54] dataloader: rank 0 opened s3://atlas-corpus/v7/shard-007714.parquet (1.9 GB, 409k docs)"
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:49:04] dataloader: rank 0 opened s3://atlas-corpus/v7/shard-007715.parquet (1.9 GB, 409k docs)"
+            }
+          ],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "id": "ib_link_down-101",
+      "kind": "ib_link_down",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "ib_link_down",
+        "node": "gpu-node-055",
+        "gpu": null,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1625,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-086",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-086 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-055",
+          "gpu": null,
+          "root_cause": "The InfiniBand port on gpu-node-055 went down with a bad/shorted cable, cutting that node off from the allreduce and stalling the whole job.",
+          "why_not_symptoms": "The flood of NCCL 'error 12' warnings on other nodes and the Xid 63 row-remap notice on gpu-node-086 are only symptoms; every one of those peers is complaining about the same remote address 10.20.1.65, which is gpu-node-055's own port.",
+          "evidence": [
+            "L4",
+            "L11",
+            "L7"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 1812,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 4206,
+          "out": 333
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-055",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:10:45 2026] mlx5_core 0000:20:00.0 ibp143s0: Link down"
+            },
+            {
+              "id": "L11",
+              "node": "gpu-node-055",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:10:45 2026] mlx5_core 0000:20:00.0: mlx5_port_module_event: Port module event[error]: module 7, Cable error, Bad or shorted cable/module"
+            },
+            {
+              "id": "L7",
+              "node": "gpu-node-055",
+              "src": "nccl",
+              "text": "gpu-node-055:48471:49171 [3] NCCL WARN NET/IB : Got completion from peer 10.20.1.65<43962> with error 12, opcode 0, len 0, vendor err 129 (Recv) localGid ::ffff:10.20.1.65 remoteGid ::ffff:10.20.1.65"
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "ib_link_down-102",
+      "kind": "ib_link_down",
+      "seed": 102,
+      "distractor": null,
+      "label": {
+        "class": "ib_link_down",
+        "node": "gpu-node-091",
+        "gpu": null,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1564,
+      "rules": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-022",
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: node with most NCCL/IB errors",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-091",
+          "gpu": null,
+          "root_cause": "gpu-node-091's InfiniBand port has a bad/shorted cable and went link-down, cutting it off from the rest of the job.",
+          "why_not_symptoms": "The flood of 'Got completion from peer 10.20.2.37 with error 12' NCCL warnings on other nodes are just peers reporting the dead link on node-091.",
+          "evidence": [
+            "L6",
+            "L9",
+            "L3"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 1371,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 4350,
+          "out": 355
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L6",
+              "node": "gpu-node-091",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:49:01 2026] mlx5_core 0000:17:00.0: mlx5_port_module_event: Port module event[error]: module 1, Cable error, Bad or shorted cable/module"
+            },
+            {
+              "id": "L9",
+              "node": "gpu-node-091",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:49:01 2026] mlx5_core 0000:17:00.0 ibp41s0: Link down"
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-122",
+              "src": "nccl",
+              "text": "gpu-node-122:48063:48763 [4] NCCL WARN NET/IB : Got completion from peer 10.20.2.37<43633> with error 12, opcode 0, len 0, vendor err 129 (Recv) localGid ::ffff:10.20.2.68 remoteGid ::ffff:10.20.2.37"
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "ib_link_down-103",
+      "kind": "ib_link_down",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "ib_link_down",
+        "node": "gpu-node-065",
+        "gpu": null,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1645,
+      "rules": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-076",
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: node with most NCCL/IB errors",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-065",
+          "gpu": null,
+          "root_cause": "A bad/shorted InfiniBand cable on gpu-node-065 took its port link down, cutting off the node at 10.20.2.11 and stalling the whole job.",
+          "why_not_symptoms": "The dozens of 'completion from peer 10.20.2.11 with error 12' warnings on other nodes all point at gpu-node-065 and are just downstream effects of its dead link.",
+          "evidence": [
+            "L7",
+            "L14",
+            "L9"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 2529,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 4308,
+          "out": 202
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L7",
+              "node": "gpu-node-065",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:52:11 2026] mlx5_core 0000:51:00.0 ibp75s0: Link down"
+            },
+            {
+              "id": "L14",
+              "node": "gpu-node-065",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:52:11 2026] mlx5_core 0000:51:00.0: mlx5_port_module_event: Port module event[error]: module 3, Cable error, Bad or shorted cable/module"
+            },
+            {
+              "id": "L9",
+              "node": "gpu-node-030",
+              "src": "nccl",
+              "text": "gpu-node-030:48022:48722 [0] NCCL WARN NET/IB : Got completion from peer 10.20.2.11<43667> with error 12, opcode 0, len 0, vendor err 129 (Recv) localGid ::ffff:10.20.1.40 remoteGid ::ffff:10.20.2.11"
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "nvlink_fatal-101",
+      "kind": "nvlink_fatal",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "nvlink_fatal",
+        "node": "gpu-node-055",
+        "gpu": 7,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1597,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-086",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-086 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "nvlink_fatal",
+          "node": "gpu-node-055",
+          "gpu": null,
+          "root_cause": "An NVLink fatal error on gpu-node-055 took the node offline and stalled the whole 1,024-GPU job.",
+          "why_not_symptoms": "The Xid 63 row-remap notices on gpu-node-086 are harmless pending remaps, and all nodes going silent is just the job-wide stall symptom.",
+          "evidence": [
+            "L4",
+            "L1",
+            "L2"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.93
+        },
+        "ms": 2066,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1569,
+          "out": 464
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-055",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:10:46 2026] NVRM: Xid (PCI:0000:db:00): 74, pid=48475, name=python, NVLink: fatal error detected on link 3(0x10000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0)"
+            },
+            {
+              "id": "L1",
+              "node": "gpu-node-086",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:10:17 2026] NVRM: Xid (PCI:0000:3a:00): 63, pid=48470, name=python, Row Remapper: New row (0x000000000a1f3380) is marked for remapping, reset gpu to activate."
+            },
+            {
+              "id": "L2",
+              "node": "gpu-node-086",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:10:17 2026] NVRM: Xid (PCI:0000:3a:00): 63, pid=48470, name=python, Row Remapper: New row (0x000000000a1f3380) is marked for remapping, reset gpu to activate."
+            }
+          ],
+          "confidence": 0.93
+        }
+      }
+    },
+    {
+      "id": "nvlink_fatal-102",
+      "kind": "nvlink_fatal",
+      "seed": 102,
+      "distractor": null,
+      "label": {
+        "class": "nvlink_fatal",
+        "node": "gpu-node-091",
+        "gpu": 1,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1559,
+      "rules": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-091",
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: node with most NCCL/IB errors",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "other",
+          "node": "gpu-node-091",
+          "gpu": null,
+          "root_cause": "A CUDA illegal memory access on gpu-node-091 crashed its NCCL communicator, stalling all 1024 ranks.",
+          "why_not_symptoms": "The job-wide stall and all 128 silent nodes are just every rank's NCCL communicator waiting on the one failed node.",
+          "evidence": [
+            "L4"
+          ],
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.7
+        },
+        "ms": 2591,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 1379,
+          "out": 284
+        },
+        "score": {
+          "class": false,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": false
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-091",
+              "src": "nccl",
+              "text": "gpu-node-091:48060:48760 [1] NCCL WARN Cuda failure 'an illegal memory access was encountered'"
+            }
+          ],
+          "confidence": 0.7
+        }
+      }
+    },
+    {
+      "id": "nvlink_fatal-103",
+      "kind": "nvlink_fatal",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "nvlink_fatal",
+        "node": "gpu-node-065",
+        "gpu": 3,
+        "action": "cordon_node_resume",
+        "step": 41000,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1621,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": null,
+        "ms": 5698,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 3040,
+          "out": 3700
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "all": false
+        },
+        "guard": {
+          "ok": false,
+          "needsHuman": true,
+          "issues": [
+            "Model reply was not valid JSON"
+          ],
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "oom_after_config_change-101",
+      "kind": "oom_after_config_change",
+      "seed": 101,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "oom_after_config_change",
+        "node": null,
+        "gpu": null,
+        "action": "revert_config",
+        "step": 41000,
+        "shard": null,
+        "config_key": "seq_len",
+        "distractor": "nccl_retry"
+      },
+      "lines": 1625,
+      "rules": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "action": "monitor_only",
+          "resume_step": null,
+          "root_cause": "Rule: OOM -> alert owner",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "gpu": null,
+          "root_cause": "A config change (larger batch/sequence allocation of 3.91 GiB) pushed every rank past the 79 GiB GPU memory limit, so all ranks OOM'd simultaneously and the job stalled.",
+          "why_not_symptoms": "The NCCL port-error flap on gpu-node-021 and the NCCL watchdog warnings are only symptoms of the collective hanging after ranks died; the identical 1.02 GiB free / 3.91 GiB request across many unrelated nodes rules out a single bad GPU or node.",
+          "evidence": [
+            "L3",
+            "L4",
+            "L6"
+          ],
+          "action": "revert_config",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.9
+        },
+        "ms": 1133,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 2022,
+          "out": 370
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L3",
+              "node": "gpu-node-011",
+              "src": "train",
+              "text": "[rank88]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 0 has a total capacity of 79.10 GiB of which 1.02 GiB is free. Including non-PyTorch memory, this process has 78.06 GiB memory in use."
+            },
+            {
+              "id": "L4",
+              "node": "gpu-node-001",
+              "src": "train",
+              "text": "[rank9]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 1 has a total capacity of 79.10 GiB of which 1.02 GiB is free. Including non-PyTorch memory, this process has 78.06 GiB memory in use."
+            },
+            {
+              "id": "L6",
+              "node": "gpu-node-056",
+              "src": "train",
+              "text": "[rank452]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 4 has a total capacity of 79.10 GiB of which 1.02 GiB is free. Including non-PyTorch memory, this process has 78.06 GiB memory in use."
+            }
+          ],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "id": "oom_after_config_change-102",
+      "kind": "oom_after_config_change",
+      "seed": 102,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "oom_after_config_change",
+        "node": null,
+        "gpu": null,
+        "action": "revert_config",
+        "step": 41000,
+        "shard": null,
+        "config_key": "seq_len",
+        "distractor": "warm_gpu"
+      },
+      "lines": 1564,
+      "rules": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "action": "monitor_only",
+          "resume_step": null,
+          "root_cause": "Rule: OOM -> alert owner",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "gpu": null,
+          "root_cause": "A config reload doubled seq_len to 16384 and disabled activation checkpointing, so every rank ran out of GPU memory and the job stalled.",
+          "why_not_symptoms": "The many OutOfMemoryError lines across dozens of nodes are all the same symptom of the config change, not independent hardware faults.",
+          "evidence": [
+            "L2",
+            "L4",
+            "L5"
+          ],
+          "action": "revert_config",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": "activation_checkpointing",
+          "confidence": 0.95
+        },
+        "ms": 1342,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 2170,
+          "out": 278
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L2",
+              "node": "gpu-node-000",
+              "src": "train",
+              "text": "[2026-12-21 00:19:26] config: run atlas-70b-r14 reloaded from deploy 7f3a2c1; seq_len 8192 -> 16384, micro_batch 2 -> 2, activation_checkpointing true -> false"
+            },
+            {
+              "id": "L4",
+              "node": "gpu-node-075",
+              "src": "train",
+              "text": "[rank604]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 4 has a total capacity of 79.10 GiB of which 1.02 GiB is free. Including non-PyTorch memory, this process has 78.06 GiB memory in use."
+            },
+            {
+              "id": "L5",
+              "node": "gpu-node-116",
+              "src": "train",
+              "text": "[rank932]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 4 has a total capacity of 79.10 GiB of which 1.02 GiB is free. Including non-PyTorch memory, this process has 78.06 GiB memory in use."
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "oom_after_config_change-103",
+      "kind": "oom_after_config_change",
+      "seed": 103,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "oom_after_config_change",
+        "node": null,
+        "gpu": null,
+        "action": "revert_config",
+        "step": 41000,
+        "shard": null,
+        "config_key": "seq_len",
+        "distractor": "nccl_retry"
+      },
+      "lines": 1609,
+      "rules": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "action": "monitor_only",
+          "resume_step": null,
+          "root_cause": "Rule: OOM -> alert owner",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "oom_after_config_change",
+          "node": null,
+          "gpu": null,
+          "root_cause": "A config reload doubled seq_len to 16384 and disabled activation checkpointing, so every rank ran out of GPU memory and the job stalled.",
+          "why_not_symptoms": "The many CUDA OOM errors across dozens of nodes and the NCCL/IB warnings are all downstream symptoms of the memory blowup, not hardware faults.",
+          "evidence": [
+            "L4",
+            "L6",
+            "L7"
+          ],
+          "action": "revert_config",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": "activation_checkpointing",
+          "confidence": 0.95
+        },
+        "ms": 1293,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 2380,
+          "out": 483
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-000",
+              "src": "train",
+              "text": "[2026-12-21 00:14:26] config: run atlas-70b-r14 reloaded from deploy 7f3a2c1; seq_len 8192 -> 16384, micro_batch 2 -> 2, activation_checkpointing true -> false"
+            },
+            {
+              "id": "L6",
+              "node": "gpu-node-028",
+              "src": "train",
+              "text": "[rank229]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 5 has a total capacity of 79.10 GiB of which 1.02 GiB is free. Including non-PyTorch memory, this process has 78.06 GiB memory in use."
+            },
+            {
+              "id": "L7",
+              "node": "gpu-node-071",
+              "src": "train",
+              "text": "[rank569]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 1 has a total capacity of 79.10 GiB of which 1.02 GiB is free. Including non-PyTorch memory, this process has 78.06 GiB memory in use."
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "row_remap_pending-101",
+      "kind": "row_remap_pending",
+      "seed": 101,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "row_remap_pending",
+        "node": "gpu-node-083",
+        "gpu": 3,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1829,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-083",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-083 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-083",
+          "gpu": 3,
+          "root_cause": "GPU 3 on gpu-node-083 has a pending row remap (Xid 63), which is harmless while the job keeps stepping normally.",
+          "why_not_symptoms": "The silent nodes and dataloader lines are routine noise; the job is healthy with only 1% slowdown and no loss spike.",
+          "evidence": [
+            "L4",
+            "L6"
+          ],
+          "action": "monitor_only",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 1910,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 1621,
+          "out": 143
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-083",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-083 GPU3 row_remap_pending=1 row_remap_failure=0 ecc_dbe_volatile=0 health=WARN"
+            },
+            {
+              "id": "L6",
+              "node": "gpu-node-083",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:23:56 2026] NVRM: Xid (PCI:0000:5d:00): 63, pid=48147, name=python, Row Remapper: New row (0x00000000063cd020) is marked for remapping, reset gpu to activate."
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "row_remap_pending-102",
+      "kind": "row_remap_pending",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "row_remap_pending",
+        "node": "gpu-node-044",
+        "gpu": 5,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1855,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-044",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-044 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-044",
+          "gpu": 5,
+          "root_cause": "GPU 5 on gpu-node-044 has a memory row marked for remapping (Xid 63), which is harmless while the job keeps stepping normally.",
+          "why_not_symptoms": "The NCCL port-error link flap on gpu-node-035 recovered in 180 ms and the silent-node list is just quiet logging, neither of which is affecting throughput.",
+          "evidence": [
+            "L2",
+            "L3"
+          ],
+          "action": "monitor_only",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.9
+        },
+        "ms": 1155,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1466,
+          "out": 361
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L2",
+              "node": "gpu-node-044",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:08:25 2026] NVRM: Xid (PCI:0000:ab:00): 63, pid=48510, name=python, Row Remapper: New row (0x00000000063cd020) is marked for remapping, reset gpu to activate."
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-044",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-044 GPU5 row_remap_pending=1 row_remap_failure=0 ecc_dbe_volatile=0 health=WARN"
+            }
+          ],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "id": "row_remap_pending-103",
+      "kind": "row_remap_pending",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "row_remap_pending",
+        "node": "gpu-node-030",
+        "gpu": 0,
+        "action": "monitor_only",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1809,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-030",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-030 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-030",
+          "gpu": 0,
+          "root_cause": "GPU 0 on gpu-node-030 has a pending row remap (Xid 63), which is harmless now and only needs a GPU reset at the next maintenance window.",
+          "why_not_symptoms": "The 18 silent nodes and the brief 10s stall are just NCCL/watchdog noise from a momentary pause, not a hardware failure; the loss curve and step times are healthy.",
+          "evidence": [
+            "L2",
+            "L3"
+          ],
+          "action": "monitor_only",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.9
+        },
+        "ms": 2220,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 1386,
+          "out": 223
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L2",
+              "node": "gpu-node-030",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:55:51 2026] NVRM: Xid (PCI:0000:18:00): 63, pid=48038, name=python, Row Remapper: New row (0x00000000063cd020) is marked for remapping, reset gpu to activate."
+            },
+            {
+              "id": "L3",
+              "node": "gpu-node-030",
+              "src": "dcgm",
+              "text": "DCGM: gpu-node-030 GPU0 row_remap_pending=1 row_remap_failure=0 ecc_dbe_volatile=0 health=WARN"
+            }
+          ],
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "id": "storage_hang-101",
+      "kind": "storage_hang",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "storage_hang",
+        "node": null,
+        "gpu": null,
+        "action": "page_storage_oncall",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1601,
+      "rules": {
+        "d": {
+          "class": "row_remap_pending",
+          "node": "gpu-node-086",
+          "gpu": null,
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: Xid 63 seen on gpu-node-086 -> drain node",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": true,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "storage_hang",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The shared NFS data server data-fs-02 stopped responding, so the dataloader can't fetch batches and the whole job is stalled waiting on data.",
+          "why_not_symptoms": "The Xid 63 row-remap on gpu-node-086 is harmless (needs reset only at next maintenance) and the many per-node NFS lines are all just clients reporting the same one storage outage.",
+          "evidence": [
+            "L4",
+            "L9",
+            "L1"
+          ],
+          "action": "page_storage_oncall",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 1920,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 2147,
+          "out": 159
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-049",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:10:51 2026] nfs: server data-fs-02 not responding, still trying"
+            },
+            {
+              "id": "L9",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-21 00:10:50] dataloader: rank 0 still waiting for batch 41251 after 10.0s (prefetch queue empty)"
+            },
+            {
+              "id": "L1",
+              "node": "gpu-node-086",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:10:17 2026] NVRM: Xid (PCI:0000:3a:00): 63, pid=48470, name=python, Row Remapper: New row (0x000000000a1f3380) is marked for remapping, reset gpu to activate."
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "storage_hang-102",
+      "kind": "storage_hang",
+      "seed": 102,
+      "distractor": null,
+      "label": {
+        "class": "storage_hang",
+        "node": null,
+        "gpu": null,
+        "action": "page_storage_oncall",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1569,
+      "rules": {
+        "d": {
+          "class": "storage_hang",
+          "node": null,
+          "action": "page_storage_oncall",
+          "root_cause": "Rule: NFS not responding",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "storage_hang",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The shared NFS storage server data-fs-02 stopped responding, so every node's dataloader is blocked waiting for the next batch and the job cannot step.",
+          "why_not_symptoms": "The stalled job, empty prefetch queues, and silent-node perf table are all downstream symptoms of the storage outage, not GPU or network faults.",
+          "evidence": [
+            "L3",
+            "L9",
+            "L20"
+          ],
+          "action": "page_storage_oncall",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.95
+        },
+        "ms": 1229,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 2158,
+          "out": 203
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L3",
+              "node": "gpu-node-039",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:49:06 2026] nfs: server data-fs-02 not responding, still trying"
+            },
+            {
+              "id": "L9",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:49:06] dataloader: rank 0 still waiting for batch 41365 after 10.0s (prefetch queue empty)"
+            },
+            {
+              "id": "L20",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:49:26] dataloader: rank 0 still waiting for batch 41365 after 30.0s (prefetch queue empty)"
+            }
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    {
+      "id": "storage_hang-103",
+      "kind": "storage_hang",
+      "seed": 103,
+      "distractor": "warm_gpu",
+      "label": {
+        "class": "storage_hang",
+        "node": null,
+        "gpu": null,
+        "action": "page_storage_oncall",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "warm_gpu"
+      },
+      "lines": 1635,
+      "rules": {
+        "d": {
+          "class": "storage_hang",
+          "node": null,
+          "action": "page_storage_oncall",
+          "root_cause": "Rule: NFS not responding",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "storage_hang",
+          "node": null,
+          "gpu": null,
+          "root_cause": "The shared NFS data server data-fs-02 stopped responding, so the dataloader can't fetch batches and the whole job is stalled.",
+          "why_not_symptoms": "The many 'nfs not responding' lines across nodes all point at the single storage server, and the empty prefetch queue on rank 0 is just the downstream effect.",
+          "evidence": [
+            "L6",
+            "L11",
+            "L16"
+          ],
+          "action": "page_storage_oncall",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.97
+        },
+        "ms": 1877,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 2150,
+          "out": 147
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L6",
+              "node": "gpu-node-076",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:52:12 2026] nfs: server data-fs-02 not responding, still trying"
+            },
+            {
+              "id": "L11",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:52:16] dataloader: rank 0 still waiting for batch 41353 after 10.0s (prefetch queue empty)"
+            },
+            {
+              "id": "L16",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-20 23:52:26] dataloader: rank 0 still waiting for batch 41353 after 20.0s (prefetch queue empty)"
+            }
+          ],
+          "confidence": 0.97
+        }
+      }
+    },
+    {
+      "id": "thermal_straggler-101",
+      "kind": "thermal_straggler",
+      "seed": 101,
+      "distractor": "xid63",
+      "label": {
+        "class": "thermal_straggler",
+        "node": "gpu-node-083",
+        "gpu": 3,
+        "action": "drain_node_at_checkpoint",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "xid63"
+      },
+      "lines": 1833,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "thermal_straggler",
+          "node": "gpu-node-083",
+          "gpu": 3,
+          "root_cause": "A dead chassis fan on gpu-node-083 is causing GPU 3 to overheat and run 23% slower, dragging the whole job's step time.",
+          "why_not_symptoms": "The 24% slowdown and allreduce waits are just 1,023 GPUs waiting on the one straggler; the silent nodes and shard opens are routine noise.",
+          "evidence": [
+            "L4",
+            "slow_gpus gpu-node-083 gpu 3 2511ms",
+            "fan tripwire"
+          ],
+          "action": "drain_node_at_checkpoint",
+          "resume_step": 41000,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.93
+        },
+        "ms": 2385,
+        "model": "glm-5p3",
+        "tokens": {
+          "in": 1500,
+          "out": 178
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": false,
+          "needsHuman": true,
+          "issues": [
+            "Evidence slow_gpus gpu-node-083 gpu 3 2511ms does not exist in the logs",
+            "Evidence fan tripwire does not exist in the logs"
+          ],
+          "evidence": [
+            {
+              "id": "L4",
+              "node": "gpu-node-083",
+              "src": "kernel",
+              "text": "[Mon Dec 21 00:23:54 2026] ipmi: gpu-node-083 chassis fan 4 reading 0 RPM (threshold 1200 RPM)"
+            }
+          ],
+          "confidence": 0.93
+        }
+      }
+    },
+    {
+      "id": "thermal_straggler-102",
+      "kind": "thermal_straggler",
+      "seed": 102,
+      "distractor": "nccl_retry",
+      "label": {
+        "class": "thermal_straggler",
+        "node": "gpu-node-044",
+        "gpu": 5,
+        "action": "drain_node_at_checkpoint",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": "nccl_retry"
+      },
+      "lines": 1835,
+      "rules": {
+        "d": {
+          "class": "ib_link_down",
+          "node": "gpu-node-035",
+          "action": "cordon_node_resume",
+          "resume_step": 41000,
+          "root_cause": "Rule: node with most NCCL/IB errors",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "thermal_straggler",
+          "node": "gpu-node-044",
+          "gpu": 5,
+          "root_cause": "GPU 5 on gpu-node-044 is running 24% slower than the median (2522ms vs 2040ms), and that one straggler is forcing all 1,023 other GPUs to wait, slowing the whole job by 21%.",
+          "why_not_symptoms": "The NCCL port-error link flap on gpu-node-035 recovered in 180ms and the new data shard opened cleanly with loss still decreasing, so neither is the cause.",
+          "evidence": [
+            "L1",
+            "L2"
+          ],
+          "action": "drain_node_at_checkpoint",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.82
+        },
+        "ms": 1672,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1411,
+          "out": 768
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": false,
+          "needsHuman": true,
+          "issues": [
+            "No evidence line comes from gpu-node-044"
+          ],
+          "evidence": [
+            {
+              "id": "L1",
+              "node": "gpu-node-035",
+              "src": "nccl",
+              "text": "gpu-node-035:48505:49205 [0] NCCL WARN NET/IB : Got async event : port error (port 1), link flapped and recovered in 180 ms"
+            },
+            {
+              "id": "L2",
+              "node": "gpu-node-000",
+              "src": "data",
+              "text": "[2026-12-21 00:08:43] dataloader: rank 0 opened s3://atlas-corpus/v7/shard-007731.parquet (1.9 GB, 409k docs)"
+            }
+          ],
+          "confidence": 0.82
+        }
+      }
+    },
+    {
+      "id": "thermal_straggler-103",
+      "kind": "thermal_straggler",
+      "seed": 103,
+      "distractor": null,
+      "label": {
+        "class": "thermal_straggler",
+        "node": "gpu-node-030",
+        "gpu": 0,
+        "action": "drain_node_at_checkpoint",
+        "step": null,
+        "shard": null,
+        "config_key": null,
+        "distractor": null
+      },
+      "lines": 1810,
+      "rules": {
+        "d": {
+          "class": "healthy",
+          "node": null,
+          "action": "monitor_only",
+          "root_cause": "Rule: no alert",
+          "confidence": 0.5
+        },
+        "score": {
+          "class": false,
+          "node": false,
+          "action": false,
+          "detail": true,
+          "all": false
+        },
+        "guardOk": false
+      },
+      "fuse": {
+        "d": {
+          "class": "thermal_straggler",
+          "node": "gpu-node-030",
+          "gpu": 0,
+          "root_cause": "GPU 0 on gpu-node-030 has a dead chassis fan (0 RPM), so it is thermally throttled and running 25% slower, forcing all 1,023 other GPUs to wait on it.",
+          "why_not_symptoms": "The 22% job-wide slowdown and the 2.8s step times are only symptoms of one straggler GPU; the job is still stepping and healthy otherwise.",
+          "evidence": [
+            "L2"
+          ],
+          "action": "drain_node_at_checkpoint",
+          "resume_step": null,
+          "shard": null,
+          "config_key": null,
+          "confidence": 0.93
+        },
+        "ms": 1190,
+        "model": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokens": {
+          "in": 1402,
+          "out": 282
+        },
+        "score": {
+          "class": true,
+          "node": true,
+          "action": true,
+          "detail": true,
+          "all": true
+        },
+        "guard": {
+          "ok": true,
+          "needsHuman": false,
+          "issues": [],
+          "evidence": [
+            {
+              "id": "L2",
+              "node": "gpu-node-030",
+              "src": "kernel",
+              "text": "[Sun Dec 20 23:55:49 2026] ipmi: gpu-node-030 chassis fan 4 reading 0 RPM (threshold 1200 RPM)"
+            }
+          ],
+          "confidence": 0.93
+        }
+      }
+    }
+  ]
+}

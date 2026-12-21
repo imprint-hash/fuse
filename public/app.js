@@ -12,12 +12,79 @@ for (let i = 0; i < 128; i++) {
   nodesEl.appendChild(d);
 }
 
-const es = new EventSource('/events');
+const REPLAY = !['localhost', '127.0.0.1'].includes(location.hostname) || new URLSearchParams(location.search).has('replay');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let es;
+let api;
+if (!REPLAY) {
+  es = new EventSource('/events');
+  api = async (path) => (await fetch(path, { method: path.includes('ledger') ? 'GET' : 'POST' })).json();
+} else {
+  ({ es, api } = await makeReplay());
+}
+
+// Website mode: the same engine runs in the browser and replays answers recorded from a live
+// Fireworks run (real model, latency and tokens). No key in the browser, nothing to abuse.
+async function makeReplay() {
+  const [{ createRun, demoList }, rec] = await Promise.all([import('./lib/engine.js'), fetch('./recorded.json').then((r) => r.json())]);
+  const listeners = {};
+  const fake = { addEventListener(t, f) { (listeners[t] ||= []).push(f); } };
+  const emit = (t, d) => (listeners[t] || []).forEach((f) => f({ data: JSON.stringify(d) }));
+  const ledger = [];
+  let run = null;
+  setTimeout(() => emit('hello', { live: false, mode: 'replay', recordedAt: rec.recordedAt, models: rec.models, scenarios: demoList() }), 0);
+  const call = async (path) => {
+    const u = new URL(path, location.href);
+    const p = u.pathname;
+    if (p.endsWith('/api/start')) {
+      run?.stop();
+      const kind = u.searchParams.get('kind');
+      const r = rec.scenarios[kind];
+      let i = 0;
+      run = createRun({
+        kind, tickMs: 1000, mode: 'replay', models: rec.models, send: emit,
+        watchFn: async (fresh, tick) => {
+          const w = r.watches[tick];
+          if (!w) return null;
+          await sleep(w.ms);
+          ledger.push({ role: 'watch', asked: 'auto', model: w.model, ms: w.ms, ok: true, in: w.tokens, out: 0 });
+          return w;
+        },
+        diagnoseFn: async () => {
+          const x = r.diagnoses[i++];
+          if (!x) throw new Error('no recorded answer for this step');
+          await sleep(x.ms);
+          ledger.push({ role: 'diagnose', asked: 'auto', model: x.model, ms: x.ms, ok: true, in: x.tokens.in, out: x.tokens.out });
+          return x;
+        },
+      });
+      run.rec = r;
+      return { ok: true };
+    }
+    if (p.endsWith('/api/approve')) return run ? run.approve() : { error: 'nothing to approve' };
+    if (p.endsWith('/api/race')) {
+      if (!run?.rec?.race?.fast) return { error: 'Start a failure first' };
+      const { fast, std } = run.rec.race;
+      await sleep(Math.max(fast.ms, std.ms));
+      for (const l of [fast, std]) ledger.push({ role: 'race', asked: l.lane, model: l.model, ms: l.ms, ok: true, in: l.tokens.in, out: l.tokens.out });
+      return { fast, std, costPerMin: (1024 * 2.5) / 60 };
+    }
+    if (p.endsWith('/api/ledger')) return ledger.slice(-60);
+    return { error: 'unknown' };
+  };
+  return { es: fake, api: call };
+}
 es.addEventListener('hello', (e) => {
   const h = JSON.parse(e.data);
   const chip = $('live');
-  chip.textContent = h.live ? `LIVE · Fireworks · model "${h.models.diagnose}"` : 'NO KEY · rule book only';
-  chip.className = 'chip ' + (h.live ? 'live' : 'off');
+  if (h.mode === 'replay') {
+    chip.textContent = `REPLAY · real Fireworks answers recorded ${h.recordedAt.slice(0, 10)}`;
+    chip.className = 'chip live';
+    $('banner').hidden = false;
+  } else {
+    chip.textContent = h.live ? `LIVE · Fireworks · model "${h.models.diagnose}"` : 'NO KEY · rule book only';
+    chip.className = 'chip ' + (h.live ? 'live' : 'off');
+  }
   const nav = $('scenarios');
   nav.innerHTML = '<span class="lbl">Replay a failure:</span>';
   for (const s of h.scenarios) {
@@ -31,7 +98,7 @@ es.addEventListener('hello', (e) => {
 
 async function start(kind) {
   document.querySelectorAll('.scenarios button').forEach((b) => b.classList.toggle('on', b.dataset.kind === kind));
-  await fetch(`/api/start?kind=${kind}`, { method: 'POST' });
+  await api(`/api/start?kind=${kind}`);
 }
 
 es.addEventListener('reset', (e) => {
@@ -102,7 +169,7 @@ es.addEventListener('diagnosis', (e) => {
   const secs = S.tripAt ? (S.diagAt - S.tripAt) / 1000 : x.ms / 1000;
   $('ttd').textContent = `${secs.toFixed(1)} s`;
   $('ttd').className = 'big num done';
-  $('ttdsub').textContent = `model call ${x.ms} ms · ${x.source === 'model' ? (x.model || '').split('/').pop() : x.source}`;
+  $('ttdsub').textContent = `model call ${x.ms} ms · ${['model', 'recorded'].includes(x.source) ? (x.model || '').split('/').pop() + (x.source === 'recorded' ? ' (recorded)' : '') : x.source}`;
   const d = x.d || {};
   const g = x.guard;
   for (const ev of g.evidence || []) S.evidence.add(ev.text);
@@ -114,7 +181,7 @@ es.addEventListener('diagnosis', (e) => {
     ['Resume point is a saved checkpoint', !(g.issues || []).some((i) => /checkpoint|Rollback/.test(i))],
     [`Confidence ${(g.confidence ?? 0).toFixed(2)} (needs 0.60)`, (g.confidence ?? 0) >= 0.6],
   ];
-  const fallback = x.source !== 'model' ? `<div class="warn-box">Model unavailable (${esc(x.error || x.source)}). This is the rule book's guess: low confidence, a human must check it.</div>` : '';
+  const fallback = !['model', 'recorded'].includes(x.source) ? `<div class="warn-box">Model unavailable (${esc(x.error || x.source)}). This is the rule book's guess: low confidence, a human must check it.</div>` : '';
   const hourCost = S.costPerMin * 60 * (S.lastBurnRate || 1);
   $('vbody').innerHTML = (S.notes || '') + `
     <div class="cls">${esc(x.classLabel)}</div>
@@ -155,15 +222,15 @@ es.addEventListener('approved', (e) => {
 });
 
 async function approve() {
-  const r = await fetch('/api/approve', { method: 'POST' });
-  if (!r.ok) alert((await r.json()).error);
+  const r = await api('/api/approve');
+  if (r.error) alert(r.error);
   $('approve').disabled = true;
 }
 
 $('race').onclick = async () => {
   const out = $('race-out');
   out.innerHTML = '<div class="lane"><span class="pulse">Racing the same diagnosis on two models…</span></div>';
-  const r = await (await fetch('/api/race', { method: 'POST' })).json();
+  const r = await api('/api/race');
   if (r.error) { out.innerHTML = `<div class="lane">${esc(r.error)}</div>`; return; }
   const lanes = [r.fast, r.std];
   const best = Math.min(...lanes.filter((l) => !l.error).map((l) => l.ms));
@@ -175,7 +242,7 @@ $('race').onclick = async () => {
 };
 
 async function loadLedger() {
-  const rows = await (await fetch('/api/ledger')).json();
+  const rows = await api('/api/ledger');
   $('ledger').innerHTML = rows.slice().reverse().map((r) => `<tr><td>${esc(r.role)}</td><td>${esc((r.model || r.asked || '').split('/').pop())}${r.asked === 'auto' ? ' <span class="muted">(auto)</span>' : ''}</td><td class="r">${r.ms}</td><td class="r">${r.ok ? (r.in + r.out).toLocaleString() : esc(r.error)}</td></tr>`).join('');
 }
 
