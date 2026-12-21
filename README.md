@@ -8,7 +8,7 @@ Fuse reads the whole log stream as it lands, finds the first real cause, and put
 
 Built for the Fireworks Ultra-fast Buildathon (Indie track, open-weight models only), on **Fireworks Nexus Auto**.
 
-**Try it: https://fuse-gpu.vercel.app** (website replay of a recorded live run, see below) · or run it live with your own key in one command.
+**Try it: https://fuse-gpu.vercel.app** · live calls to Fireworks from the website (capped per visitor; it falls back to a recorded live run when the cap is hit) · or run it locally with your own key.
 
 ![Fuse control room](docs/fuse.png)
 
@@ -97,7 +97,7 @@ npm run eval:rules    # rule-book baseline, no key needed
 
 - **Simulated:** the cluster and the failures. No one can crash a real 1,024-GPU job on demand for a demo. The simulator (`lib/sim.js`) writes log lines in the real formats: NVIDIA driver Xid messages (79, 48, 74, 119, 63), NCCL watchdog and IB warnings, Mellanox link events, PyTorch OOM and elastic errors, DCGM health, NFS and ENOSPC errors. Every case has a known answer, which you can see in the "Answer key" drawer.
 - **Real:** every model call (Fireworks, model `auto`), the latency and token numbers, the guard and the eval.
-- **The website** (fuse-gpu.vercel.app) runs the same engine in your browser and replays the answers Nexus Auto gave in one recorded live run (`scripts/record.js` → `public/recorded.json`): same model names, latency and tokens. No key in the browser. To see fresh live calls, run it locally.
+- **The website** (fuse-gpu.vercel.app) runs the same engine in your browser. In live mode it sends Fuse's prompts to a small Vercel function (`api/llm.js`) that holds the Fireworks key; only Fuse's own prompts are accepted, output is capped, and each visitor gets 60 calls an hour. If live is off or the cap is hit, it replays the answers Nexus Auto gave in a recorded live run (`scripts/record.js` → `public/recorded.json`) and the header says REPLAY.
 - **Honest limits:** the test cases come from one simulator written for this project. The diagnoser prompt contains a short runbook (the kind of notes an infra team already keeps). Real clusters will produce failures it has not seen; that is why the guard and human approval exist.
 
 ## Business
